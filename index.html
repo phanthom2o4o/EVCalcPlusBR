@@ -1,38 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
-  <title>EVCalc+</title>
+  <title>EVCalcPlusBR</title>
   <style>
     * {
       box-sizing: border-box;
     }
-    
+
     body {
       margin: 0;
       font-family: 'Inter', sans-serif;
-      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+      background: linear-gradient(135deg, #0a0a0a 0%, #0d2617 100%);
       color: #e0e0e0;
       min-height: 100vh;
     }
-    
+
     .container {
       max-width: 800px;
       margin: auto;
       padding: 1.5rem;
     }
-    
+
     header {
       text-align: center;
       margin-bottom: 2rem;
       position: relative;
     }
-    
+
     h1 {
-      color: #bb86fc;
+      color: #ffd600;
       font-size: 2.5rem;
       margin: 0;
       font-weight: 700;
@@ -41,111 +41,129 @@
       justify-content: center;
       gap: 0.5rem;
     }
-    
+
     .logo-icon {
       width: 50px;
       height: 50px;
-      background: linear-gradient(135deg, #bb86fc 0%, #6200ea 100%);
+      background: linear-gradient(135deg, #ffd600 0%, #00a33f 100%);
       border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 24px;
     }
-    
+
     .subtitle {
-      color: #9575cd;
+      color: #9fc8a8;
       font-size: 0.9rem;
       margin-top: 0.5rem;
     }
-    
+
     .car-selector {
       background: rgba(255, 255, 255, 0.05);
       backdrop-filter: blur(10px);
       border-radius: 16px;
       padding: 1.5rem;
       margin-bottom: 2rem;
-      border: 1px solid rgba(187, 134, 252, 0.2);
+      border: 1px solid rgba(255, 214, 0, 0.2);
     }
-    
+
     .car-display {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 1rem;
+      gap: 1rem;
     }
-    
+
+    .car-display .btn-secondary {
+      width: auto;
+      white-space: nowrap;
+      padding: 0.75rem 1.25rem;
+    }
+
     .car-info {
       display: flex;
       align-items: center;
       gap: 1rem;
     }
-    
+
     .car-icon {
       width: 60px;
       height: 60px;
-      background: linear-gradient(135deg, #6200ea 0%, #3700b3 100%);
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #00a33f 0%, #006b2a 100%);
       border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 28px;
     }
-    
+
     .car-details h3 {
       margin: 0;
-      color: #bb86fc;
+      color: #ffd600;
       font-size: 1.2rem;
     }
-    
+
     .car-details p {
       margin: 0.25rem 0 0 0;
-      color: #9575cd;
+      color: #9fc8a8;
       font-size: 0.9rem;
     }
-    
+
+    #carSelectorForm {
+      margin-top: 1.5rem;
+    }
+
+    .spec-note {
+      font-size: 0.8rem;
+      color: #9fc8a8;
+      margin: 0.25rem 0 0 0;
+      line-height: 1.5;
+    }
+
     .card {
       background: rgba(255, 255, 255, 0.05);
       backdrop-filter: blur(10px);
       border-radius: 16px;
       padding: 1.5rem;
       margin-bottom: 1.5rem;
-      border: 1px solid rgba(187, 134, 252, 0.2);
+      border: 1px solid rgba(255, 214, 0, 0.2);
       transition: all 0.3s ease;
     }
-    
+
     .card:hover {
       transform: translateY(-2px);
-      border-color: rgba(187, 134, 252, 0.4);
-      box-shadow: 0 8px 24px rgba(187, 134, 252, 0.15);
+      border-color: rgba(255, 214, 0, 0.4);
+      box-shadow: 0 8px 24px rgba(255, 214, 0, 0.15);
     }
-    
+
     .card-header {
       display: flex;
       align-items: center;
       gap: 0.75rem;
       margin-bottom: 1.5rem;
-      color: #bb86fc;
+      color: #ffd600;
     }
-    
+
     .card-header h2 {
       margin: 0;
       font-size: 1.3rem;
       font-weight: 600;
     }
-    
+
     .input-group {
       margin-bottom: 1.2rem;
     }
-    
+
     label {
       display: block;
       margin-bottom: 0.5rem;
       font-size: 0.9rem;
-      color: #9575cd;
+      color: #9fc8a8;
       font-weight: 500;
     }
-    
+
     input, select {
       width: 100%;
       padding: 0.875rem;
@@ -156,19 +174,44 @@
       color: #fff;
       transition: all 0.3s ease;
     }
-    
+
     input:focus, select:focus {
       outline: none;
-      border-color: #bb86fc;
+      border-color: #ffd600;
       background: rgba(31, 31, 31, 1);
     }
-    
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      padding: 0.875rem;
+      border-radius: 12px;
+      background: rgba(255, 193, 7, 0.08);
+      border: 1px solid rgba(255, 193, 7, 0.3);
+      color: #ffd54f;
+      margin-bottom: 0;
+    }
+
+    .checkbox-label input {
+      width: 1.2rem;
+      height: 1.2rem;
+      flex-shrink: 0;
+      accent-color: #ffc107;
+      margin: 0;
+    }
+
+    input:disabled {
+      opacity: 0.5;
+    }
+
     .input-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 1rem;
     }
-    
+
     button {
       width: 100%;
       padding: 1rem;
@@ -183,75 +226,84 @@
       justify-content: center;
       gap: 0.5rem;
     }
-    
+
     .btn-primary {
-      background: linear-gradient(135deg, #6200ea 0%, #3700b3 100%);
+      background: linear-gradient(135deg, #00a33f 0%, #006b2a 100%);
       color: white;
     }
-    
+
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(98, 0, 234, 0.35);
+      box-shadow: 0 8px 24px rgba(0, 163, 63, 0.35);
     }
-    
+
     .btn-secondary {
-      background: rgba(187, 134, 252, 0.2);
-      color: #bb86fc;
+      background: rgba(255, 214, 0, 0.2);
+      color: #ffd600;
       font-size: 0.9rem;
       padding: 0.75rem;
     }
-    
+
     .btn-secondary:hover {
-      background: rgba(187, 134, 252, 0.3);
+      background: rgba(255, 214, 0, 0.3);
     }
-    
+
     .result {
       margin-top: 1.2rem;
       padding: 1.2rem;
-      background: rgba(98, 0, 234, 0.1);
+      background: rgba(0, 163, 63, 0.1);
       border-radius: 12px;
-      border: 1px solid rgba(187, 134, 252, 0.3);
+      border: 1px solid rgba(255, 214, 0, 0.3);
       display: none;
     }
-    
+
     .result.show {
       display: block;
       animation: fadeIn 0.3s ease;
     }
-    
+
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    
+
     .result-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 1rem;
       padding: 0.5rem 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
-    
+
     .result-item:last-child {
       border-bottom: none;
     }
-    
+
     .result-label {
-      color: #9575cd;
+      color: #9fc8a8;
       font-size: 0.9rem;
     }
-    
+
     .result-value {
       color: #fff;
       font-weight: 600;
       font-size: 1.1rem;
+      text-align: right;
     }
-    
+
     .result-value.highlight {
-      color: #bb86fc;
+      color: #ffd600;
       font-size: 1.3rem;
     }
-    
+
+    .result-note {
+      font-size: 0.8rem;
+      color: #9fc8a8;
+      margin-top: 0.75rem;
+      line-height: 1.5;
+    }
+
     .tabs {
       display: flex;
       gap: 0.5rem;
@@ -259,86 +311,90 @@
       background: rgba(255, 255, 255, 0.05);
       padding: 0.5rem;
       border-radius: 12px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 214, 0, 0.3) transparent;
     }
-    
+
     .tab {
       flex: 1;
       padding: 0.75rem;
       border: none;
       border-radius: 8px;
       background: transparent;
-      color: #9575cd;
+      color: #9fc8a8;
       cursor: pointer;
       transition: all 0.3s ease;
       font-weight: 500;
+      white-space: nowrap;
     }
-    
+
     .tab.active {
-      background: linear-gradient(135deg, #6200ea 0%, #3700b3 100%);
+      background: linear-gradient(135deg, #00a33f 0%, #006b2a 100%);
       color: white;
     }
-    
+
     .tab-content {
       display: none;
     }
-    
+
     .tab-content.active {
       display: block;
     }
-    
+
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 1rem;
       margin-top: 1rem;
     }
-    
+
     .stat-card {
-      background: rgba(98, 0, 234, 0.1);
+      background: rgba(0, 163, 63, 0.1);
       padding: 1rem;
       border-radius: 12px;
       text-align: center;
-      border: 1px solid rgba(187, 134, 252, 0.2);
+      border: 1px solid rgba(255, 214, 0, 0.2);
     }
-    
+
     .stat-value {
       font-size: 1.5rem;
       font-weight: 700;
-      color: #bb86fc;
+      color: #ffd600;
     }
-    
+
     .stat-label {
       font-size: 0.8rem;
-      color: #9575cd;
+      color: #9fc8a8;
       margin-top: 0.25rem;
     }
-    
+
     .charging-animation {
       display: none;
       text-align: center;
       margin: 1rem 0;
     }
-    
+
     .charging-animation.show {
       display: block;
     }
-    
+
     .battery-icon {
       width: 80px;
       height: 40px;
-      border: 3px solid #bb86fc;
+      border: 3px solid #ffd600;
       border-radius: 8px;
       margin: 0 auto;
       position: relative;
       overflow: hidden;
     }
-    
+
     .battery-fill {
       height: 100%;
-      background: linear-gradient(90deg, #6200ea 0%, #bb86fc 100%);
+      background: linear-gradient(90deg, #00a33f 0%, #ffd600 100%);
       transition: width 0.3s ease;
     }
-    
+
     .battery-tip {
       position: absolute;
       right: -8px;
@@ -346,22 +402,26 @@
       transform: translateY(-50%);
       width: 8px;
       height: 20px;
-      background: #bb86fc;
+      background: #ffd600;
       border-radius: 0 4px 4px 0;
     }
-    
+
     @media (max-width: 600px) {
       .input-row {
         grid-template-columns: 1fr;
       }
-      
+
       h1 {
         font-size: 2rem;
       }
-      
+
       .car-display {
         flex-direction: column;
-        gap: 1rem;
+        align-items: stretch;
+      }
+
+      .car-display .btn-secondary {
+        width: 100%;
       }
     }
   </style>
@@ -371,9 +431,9 @@
     <header>
       <h1>
         <div class="logo-icon">⚡</div>
-        EVCalc+
+        EVCalcPlusBR
       </h1>
-      <p class="subtitle">Advanced EV Charging Calculator</p>
+      <p class="subtitle">Calculadora avançada de recarga para elétricos BYD no Brasil</p>
     </header>
 
     <div class="car-selector">
@@ -381,184 +441,111 @@
         <div class="car-info">
           <div class="car-icon">🚗</div>
           <div class="car-details">
-            <h3 id="selectedCarName">BYD Dolphin Premium</h3>
-            <p id="selectedCarSpecs">60.4 kWh • 13.5 kWh/100km</p>
-            <div id="health" class="tab-content">
-      <div class="card">
-        <div class="card-header">
-          <span style="font-size: 1.5rem;">🔋</span>
-          <h2>Battery Health Tracker</h2>
-        </div>
-        
-        <div style="text-align: center; padding: 2rem; background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(139, 195, 74, 0.1) 100%); border-radius: 16px; margin-bottom: 2rem;">
-          <div style="font-size: 3.5rem; font-weight: 700; color: #4caf50; line-height: 1;" id="batteryHealthDisplay">95</div>
-          <div style="font-size: 1.3rem; color: #8bc34a; margin-top: 0.5rem;">% Battery Health</div>
-          <div style="font-size: 0.9rem; color: #e0e0e0; margin-top: 0.5rem;">
-            Current Capacity: <span id="currentCapacityDisplay" style="color: #4caf50; font-weight: 600;">57.4</span> kWh
+            <h3 id="selectedCarName">BYD</h3>
+            <p id="selectedCarSpecs"></p>
+            <p id="selectedCarCharging" class="spec-note"></p>
           </div>
         </div>
-        
-        <div class="input-row">
-          <div class="input-group">
-            <label>Vehicle Age (months)</label>
-            <input type="number" id="vehicleAge" value="12" min="0" onchange="calculateBatteryHealth()">
-          </div>
-          <div class="input-group">
-            <label>Total Distance (km)</label>
-            <input type="number" id="totalDistance" value="15000" min="0" step="100" onchange="calculateBatteryHealth()">
-          </div>
-        </div>
-        
-        <div class="input-row">
-          <div class="input-group">
-            <label>Full Charge Range Now (km)</label>
-            <input type="number" id="currentRange" value="425" step="1" onchange="calculateBatteryHealth()">
-          </div>
-          <div class="input-group">
-            <label>Original Full Range (km)</label>
-            <input type="number" id="originalRange" value="447" step="1">
-          </div>
-        </div>
-        
-        <button class="btn-primary" onclick="calculateBatteryHealth()">
-          <span>📊</span> Analyze Battery Health
-        </button>
-        
-        <div class="result" id="batteryHealthResult" style="display: none;"></div>
-        
-        <div class="card" style="margin-top: 2rem; background: rgba(33, 150, 243, 0.1); border-color: rgba(33, 150, 243, 0.3);">
-          <div class="card-header">
-            <span style="font-size: 1.3rem;">💡</span>
-            <h2 style="font-size: 1.1rem;">Personalized Battery Tips</h2>
-          </div>
-          <div id="batteryTips" style="font-size: 0.95rem; line-height: 1.6;">
-            <div style="margin-bottom: 1rem;">
-              <strong style="color: #2196f3;">🔌 Charging Tips:</strong>
-              <ul style="margin: 0.5rem 0; padding-left: 1.5rem;">
-                <li>Keep battery between 20-80% for daily use</li>
-                <li>Charge to 100% only for long trips</li>
-                <li>Avoid fast charging when possible - use AC charging for daily needs</li>
-                <li>Don't let battery sit at 0% or 100% for extended periods</li>
-              </ul>
-            </div>
-            <div style="margin-bottom: 1rem;">
-              <strong style="color: #2196f3;">🚗 Driving Tips:</strong>
-              <ul style="margin: 0.5rem 0; padding-left: 1.5rem;">
-                <li>Use regenerative braking to maximize efficiency</li>
-                <li>Maintain steady speeds on highways</li>
-                <li>Pre-condition while plugged in during extreme weather</li>
-                <li>Keep tires properly inflated for best efficiency</li>
-              </ul>
-            </div>
-            <div id="customTips"></div>
-          </div>
-        </div>
-        
-        <div class="stats-grid" style="margin-top: 2rem;">
-          <div class="stat-card">
-            <div class="stat-value" id="degradationRate">0.4</div>
-            <div class="stat-label">% Monthly Degradation</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value" id="projectedHealth">85</div>
-            <div class="stat-label">Health in 5 Years</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value" id="cycleCount">250</div>
-            <div class="stat-label">Est. Charge Cycles</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value" id="warrantyStatus">✓</div>
-            <div class="stat-label">Warranty Status</div>
-          </div>
-        </div>
+        <button class="btn-secondary" onclick="toggleCarSelector()">Trocar veículo</button>
       </div>
-    </div>
 
-  </div>
-        </div>
-        <button class="btn-secondary" onclick="toggleCarSelector()">Change Vehicle</button>
-      </div>
-      
       <div id="carSelectorForm" style="display: none;">
         <div class="input-row">
           <div class="input-group">
-            <label>Brand</label>
-            <select id="carBrand" onchange="updateModels()">
-              <option value="byd">BYD</option>
-              <option value="tesla">Tesla</option>
-              <option value="volkswagen">Volkswagen</option>
-              <option value="bmw">BMW</option>
-              <option value="mercedes">Mercedes-Benz</option>
-              <option value="audi">Audi</option>
-              <option value="hyundai">Hyundai</option>
-              <option value="kia">Kia</option>
-              <option value="nissan">Nissan</option>
-              <option value="custom">Custom</option>
-            </select>
+            <label for="carModel">Modelo</label>
+            <select id="carModel" onchange="updateVersions()"></select>
           </div>
           <div class="input-group">
-            <label>Model</label>
-            <select id="carModel" onchange="updateCarSpecs()">
-              <option value="dolphin-premium">Dolphin Premium</option>
-            </select>
+            <label for="carVersion">Versão</label>
+            <select id="carVersion" onchange="updateCarSpecs()"></select>
           </div>
         </div>
+
+        <div id="customInputs" style="display: none;">
+          <div class="input-row">
+            <div class="input-group">
+              <label for="customBattery">Bateria (kWh)</label>
+              <input type="number" id="customBattery" value="60" step="0.1" min="1" oninput="updateCarSpecs()">
+            </div>
+            <div class="input-group">
+              <label for="customRange">Autonomia (km)</label>
+              <input type="number" id="customRange" value="350" step="1" min="1" oninput="updateCarSpecs()">
+            </div>
+          </div>
+          <div class="input-row">
+            <div class="input-group">
+              <label for="customAc">Recarga AC máx. (kW)</label>
+              <input type="number" id="customAc" value="7" step="0.1" min="1" oninput="updateCarSpecs()">
+            </div>
+            <div class="input-group">
+              <label for="customDc">Recarga DC máx. (kW)</label>
+              <input type="number" id="customDc" value="80" step="1" min="1" oninput="updateCarSpecs()">
+            </div>
+          </div>
+        </div>
+
+        <p class="spec-note">
+          Bateria, autonomia PBEV/Inmetro e potências de recarga conforme as fichas técnicas da BYD Brasil (linha 2026).
+          Na prática, os valores variam com o estilo de condução, a velocidade, o ar-condicionado e a temperatura.
+        </p>
       </div>
     </div>
 
     <div class="tabs">
-      <button class="tab active" onclick="switchTab('charging')">⚡ Charging</button>
-      <button class="tab" onclick="switchTab('efficiency')">📊 Efficiency</button>
-      <button class="tab" onclick="switchTab('cost')">💰 Cost</button>
-      <button class="tab" onclick="switchTab('trip')">🗺️ Trip</button>
-      <button class="tab" onclick="switchTab('health')">🔋 Health</button>
+      <button class="tab active" onclick="switchTab('charging', this)">⚡ Recarga</button>
+      <button class="tab" onclick="switchTab('efficiency', this)">📊 Eficiência</button>
+      <button class="tab" onclick="switchTab('cost', this)">💰 Custo</button>
+      <button class="tab" onclick="switchTab('trip', this)">🗺️ Viagem</button>
+      <button class="tab" onclick="switchTab('health', this)">🔋 Saúde</button>
     </div>
 
     <div id="charging" class="tab-content active">
       <div class="card">
         <div class="card-header">
           <span style="font-size: 1.5rem;">⚡</span>
-          <h2>Charging Calculator</h2>
+          <h2>Calculadora de recarga</h2>
         </div>
-        
+
         <div class="input-row">
           <div class="input-group">
-            <label>Current Battery %</label>
-            <input type="number" id="current" value="65" min="0" max="100">
+            <label for="current">Bateria atual (%)</label>
+            <input type="number" id="current" value="20" min="0" max="100">
           </div>
           <div class="input-group">
-            <label>Target Battery %</label>
-            <input type="number" id="target" value="90" min="0" max="100">
+            <label for="target">Bateria desejada (%)</label>
+            <input type="number" id="target" value="80" min="0" max="100">
           </div>
         </div>
-        
+
         <div class="input-group">
-          <label>Charging Speed (kW)</label>
+          <label for="chargingType">Tipo de carregador</label>
           <select id="chargingType" onchange="updateChargingSpeed()">
-            <option value="2.3">Home Socket (2.3 kW)</option>
-            <option value="3.7">Single Phase (3.7 kW)</option>
-            <option value="6.3" selected>Home Wallbox (6.3 kW)</option>
-            <option value="11">Public AC (11 kW)</option>
-            <option value="22">Fast AC (22 kW)</option>
-            <option value="50">DC Fast (50 kW)</option>
-            <option value="150">DC Superfast (150 kW)</option>
-            <option value="custom">Custom</option>
+            <option value="2.2" data-type="ac">Tomada comum 220 V (2,2 kW)</option>
+            <option value="3.7" data-type="ac">Tomada 220 V reforçada (3,7 kW)</option>
+            <option value="7" data-type="ac" selected>Wallbox residencial (7 kW)</option>
+            <option value="11" data-type="ac">AC público trifásico (11 kW)</option>
+            <option value="22" data-type="ac">AC rápido trifásico (22 kW)</option>
+            <option value="40" data-type="dc">DC rápido (40 kW)</option>
+            <option value="60" data-type="dc">DC rápido (60 kW)</option>
+            <option value="120" data-type="dc">DC ultrarrápido (120 kW)</option>
+            <option value="180" data-type="dc">DC ultrarrápido (180 kW)</option>
+            <option value="custom-ac" data-type="ac">Personalizado – AC</option>
+            <option value="custom-dc" data-type="dc">Personalizado – DC</option>
           </select>
-          <input type="number" id="speed" value="6.3" step="0.1" style="margin-top: 0.5rem; display: none;">
+          <input type="number" id="speed" value="7" step="0.1" min="0.1" style="margin-top: 0.5rem; display: none;" aria-label="Potência do carregador (kW)">
         </div>
-        
+
         <button class="btn-primary" onclick="calculateTime()">
-          <span>⚡</span> Calculate Charging Time
+          <span>⚡</span> Calcular tempo de recarga
         </button>
-        
+
         <div class="charging-animation" id="chargingAnimation">
           <div class="battery-icon">
             <div class="battery-fill" id="batteryFill"></div>
             <div class="battery-tip"></div>
           </div>
         </div>
-        
+
         <div class="result" id="chargingResult"></div>
       </div>
     </div>
@@ -567,45 +554,46 @@
       <div class="card">
         <div class="card-header">
           <span style="font-size: 1.5rem;">📊</span>
-          <h2>Efficiency Calculator</h2>
+          <h2>Calculadora de eficiência</h2>
         </div>
-        
-        <div style="text-align: center; padding: 2rem 0; background: linear-gradient(135deg, rgba(98, 0, 234, 0.1) 0%, rgba(187, 134, 252, 0.1) 100%); border-radius: 16px; margin-bottom: 2rem;">
-          <div style="font-size: 4rem; font-weight: 700; color: #bb86fc; line-height: 1;" id="kmPerKwhMain">7.4</div>
-          <div style="font-size: 1.5rem; color: #9575cd; margin-top: 0.5rem;">km/kWh</div>
+
+        <div style="text-align: center; padding: 2rem 0; background: linear-gradient(135deg, rgba(0, 163, 63, 0.1) 0%, rgba(255, 214, 0, 0.1) 100%); border-radius: 16px; margin-bottom: 2rem;">
+          <div style="font-size: 4rem; font-weight: 700; color: #ffd600; line-height: 1;" id="kmPerKwhMain">–</div>
+          <div style="font-size: 1.5rem; color: #9fc8a8; margin-top: 0.5rem;">km/kWh</div>
           <div style="font-size: 1rem; color: #e0e0e0; margin-top: 1rem;">
-            Based on <span id="consumptionDisplay" style="color: #bb86fc; font-weight: 600;">13.5</span> kWh/100km
+            Com base em <span id="consumptionDisplay" style="color: #ffd600; font-weight: 600;">–</span> kWh/100 km
           </div>
         </div>
-        
+
         <div class="input-group">
-          <label>Consumption (kWh/100km)</label>
-          <input type="number" id="consumption" value="13.5" step="0.1" oninput="convertEfficiency()">
+          <label for="consumption">Consumo (kWh/100 km)</label>
+          <input type="number" id="consumption" step="0.1" min="1" oninput="convertEfficiency()">
+          <p class="spec-note">Preenchido com o consumo PBEV da versão escolhida. Ajuste com o consumo mostrado no painel do seu carro.</p>
         </div>
-        
+
         <div class="stats-grid" style="margin-top: 1.5rem;">
           <div class="stat-card">
-            <div class="stat-value" id="rangeEstimate">448</div>
-            <div class="stat-label">Range (km)</div>
+            <div class="stat-value" id="rangeEstimate">–</div>
+            <div class="stat-label">Autonomia (km)</div>
           </div>
           <div class="stat-card">
-            <div class="stat-value" id="whPerKmValue">135</div>
+            <div class="stat-value" id="whPerKmValue">–</div>
             <div class="stat-label">Wh/km</div>
           </div>
           <div class="stat-card">
-            <div class="stat-value" id="miPerKwhValue">4.6</div>
-            <div class="stat-label">mi/kWh</div>
+            <div class="stat-value" id="mjPerKmValue">–</div>
+            <div class="stat-label">MJ/km (Inmetro)</div>
           </div>
           <div class="stat-card">
-            <div class="stat-value" id="mpgeValue">98</div>
-            <div class="stat-label">MPGe</div>
+            <div class="stat-value" id="kmlEquivValue">–</div>
+            <div class="stat-label">km/l equiv. gasolina</div>
           </div>
         </div>
-        
+
         <button class="btn-primary" onclick="showDetailedEfficiency()" style="margin-top: 1.5rem;">
-          <span>📋</span> Show Detailed Analysis
+          <span>📋</span> Ver análise detalhada
         </button>
-        
+
         <div class="result" id="efficiencyResult"></div>
       </div>
     </div>
@@ -614,41 +602,64 @@
       <div class="card">
         <div class="card-header">
           <span style="font-size: 1.5rem;">💰</span>
-          <h2>Cost Calculator</h2>
+          <h2>Calculadora de custo</h2>
         </div>
-        
-        <div class="input-row">
-          <div class="input-group">
-            <label>Currency</label>
-            <select id="currency" onchange="updateCostPreset()">
-              <option value="USD">USD ($)</option>
-              <option value="EUR">EUR (€)</option>
-              <option value="IDR">IDR (Rp)</option>
-              <option value="JPY">JPY (¥)</option>
-              <option value="GBP">GBP (£)</option>
-              <option value="CNY">CNY (¥)</option>
-            </select>
-          </div>
-          <div class="input-group">
-            <label>Cost per kWh</label>
-            <input type="number" id="cost" value="0.15" step="0.01">
-          </div>
-        </div>
-        
+
         <div class="input-group">
-          <label>Charging Location</label>
-          <select id="location" onchange="updateLocationCost()">
-            <option value="home">Home</option>
-            <option value="public">Public Station</option>
-            <option value="fast">Fast Charging</option>
-            <option value="custom">Custom Rate</option>
+          <label for="costChargeType">Tipo de recarga</label>
+          <select id="costChargeType" onchange="updateCostMode()">
+            <option value="ac">AC – em casa (tarifa residencial)</option>
+            <option value="dc">DC – recarga rápida (eletroposto)</option>
           </select>
         </div>
-        
+
+        <div id="acCostInputs">
+          <div class="input-row">
+            <div class="input-group">
+              <label for="state">Estado</label>
+              <select id="state" onchange="updateDistributors()"></select>
+            </div>
+            <div class="input-group">
+              <label for="distributor">Distribuidora</label>
+              <select id="distributor" onchange="applyStateTariff()"></select>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label class="checkbox-label" for="solar">
+              <input type="checkbox" id="solar" onchange="updateSolar()">
+              <span>☀️ Energia Solar (recarga com energia gerada em casa – custo zero)</span>
+            </label>
+          </div>
+
+          <div class="input-group">
+            <label for="acCost">Tarifa residencial com impostos (R$/kWh)</label>
+            <input type="number" id="acCost" step="0.01" min="0" oninput="saveCostPrefs()">
+            <p class="spec-note" id="tariffNote"></p>
+          </div>
+        </div>
+
+        <div id="dcCostInputs" style="display: none;">
+          <div class="input-group">
+            <label for="dcCost">Preço da recarga rápida DC (R$/kWh)</label>
+            <input type="number" id="dcCost" value="2.50" step="0.01" min="0" oninput="saveCostPrefs()">
+            <p class="spec-note">Valor de referência: R$ 2,50/kWh. Altere para o preço cobrado no eletroposto que você usa.</p>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="gasPrice">Preço da gasolina (R$/l) – para comparação</label>
+          <input type="number" id="gasPrice" value="6.30" step="0.01" min="0">
+        </div>
+
+        <p class="spec-note" style="margin-bottom: 1.2rem;">
+          Usa o percentual de bateria informado na aba Recarga.
+        </p>
+
         <button class="btn-primary" onclick="calculateCost()">
-          <span>💰</span> Calculate Charging Cost
+          <span>💰</span> Calcular custo da recarga
         </button>
-        
+
         <div class="result" id="costResult"></div>
       </div>
     </div>
@@ -657,151 +668,336 @@
       <div class="card">
         <div class="card-header">
           <span style="font-size: 1.5rem;">🗺️</span>
-          <h2>Trip Planner</h2>
+          <h2>Planejador de viagem</h2>
         </div>
-        
+
         <div class="input-group">
-          <label>Trip Distance (km)</label>
-          <input type="number" id="tripDistance" value="250" step="1">
+          <label for="tripDistance">Distância da viagem (km)</label>
+          <input type="number" id="tripDistance" value="250" step="1" min="0">
         </div>
-        
+
         <div class="input-row">
           <div class="input-group">
-            <label>Starting Battery %</label>
+            <label for="tripStart">Bateria na saída (%)</label>
             <input type="number" id="tripStart" value="90" min="0" max="100">
           </div>
           <div class="input-group">
-            <label>Min Battery % at Arrival</label>
+            <label for="tripMin">Bateria mínima na chegada (%)</label>
             <input type="number" id="tripMin" value="20" min="0" max="100">
           </div>
         </div>
-        
+
         <button class="btn-primary" onclick="calculateTrip()">
-          <span>🗺️</span> Plan Trip
+          <span>🗺️</span> Planejar viagem
         </button>
-        
+
         <div class="result" id="tripResult"></div>
+      </div>
+    </div>
+
+    <div id="health" class="tab-content">
+      <div class="card">
+        <div class="card-header">
+          <span style="font-size: 1.5rem;">🔋</span>
+          <h2>Saúde da bateria</h2>
+        </div>
+
+        <div style="text-align: center; padding: 2rem; background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(139, 195, 74, 0.1) 100%); border-radius: 16px; margin-bottom: 2rem;">
+          <div style="font-size: 3.5rem; font-weight: 700; color: #4caf50; line-height: 1;" id="batteryHealthDisplay">–</div>
+          <div style="font-size: 1.3rem; color: #8bc34a; margin-top: 0.5rem;">% de saúde da bateria</div>
+          <div style="font-size: 0.9rem; color: #e0e0e0; margin-top: 0.5rem;">
+            Capacidade atual: <span id="currentCapacityDisplay" style="color: #4caf50; font-weight: 600;">–</span> kWh
+          </div>
+        </div>
+
+        <div class="input-row">
+          <div class="input-group">
+            <label for="vehicleAge">Idade do veículo (meses)</label>
+            <input type="number" id="vehicleAge" value="12" min="0" onchange="calculateBatteryHealth()">
+          </div>
+          <div class="input-group">
+            <label for="totalDistance">Quilometragem total (km)</label>
+            <input type="number" id="totalDistance" value="15000" min="0" step="100" onchange="calculateBatteryHealth()">
+          </div>
+        </div>
+
+        <div class="input-row">
+          <div class="input-group">
+            <label for="currentRange">Autonomia com 100% hoje (km)</label>
+            <input type="number" id="currentRange" step="1" min="0" onchange="calculateBatteryHealth()">
+          </div>
+          <div class="input-group">
+            <label for="originalRange">Autonomia original com 100% (km)</label>
+            <input type="number" id="originalRange" step="1" min="1" onchange="calculateBatteryHealth()">
+          </div>
+        </div>
+        <p class="spec-note" style="margin-top: -0.6rem; margin-bottom: 1.2rem;">
+          Compare valores medidos do mesmo jeito: de preferência, a autonomia que o painel mostrava com 100% quando o carro era novo e a que mostra hoje.
+        </p>
+
+        <button class="btn-primary" onclick="calculateBatteryHealth()">
+          <span>📊</span> Analisar saúde da bateria
+        </button>
+
+        <div class="result" id="batteryHealthResult"></div>
+
+        <div class="card" style="margin-top: 2rem; background: rgba(33, 150, 243, 0.1); border-color: rgba(33, 150, 243, 0.3);">
+          <div class="card-header">
+            <span style="font-size: 1.3rem;">💡</span>
+            <h2 style="font-size: 1.1rem;">Dicas personalizadas para a bateria</h2>
+          </div>
+          <div id="batteryTips" style="font-size: 0.95rem; line-height: 1.6;">
+            <div style="margin-bottom: 1rem;">
+              <strong style="color: #2196f3;">🔌 Dicas de recarga:</strong>
+              <ul style="margin: 0.5rem 0; padding-left: 1.5rem;">
+                <li>No dia a dia, mantenha a bateria entre 20% e 80%</li>
+                <li>Carregue até 100% apenas antes de viagens longas (as baterias Blade LFP da BYD toleram bem 100% de vez em quando)</li>
+                <li>Prefira a recarga AC para o uso diário e deixe a DC para viagens</li>
+                <li>Evite deixar a bateria parada por muito tempo em 0% ou 100%</li>
+              </ul>
+            </div>
+            <div style="margin-bottom: 1rem;">
+              <strong style="color: #2196f3;">🚗 Dicas de condução:</strong>
+              <ul style="margin: 0.5rem 0; padding-left: 1.5rem;">
+                <li>Use a frenagem regenerativa para aproveitar melhor a energia</li>
+                <li>Mantenha velocidade constante na estrada</li>
+                <li>Climatize a cabine com o carro ainda na tomada em dias muito quentes</li>
+                <li>Mantenha os pneus calibrados para gastar menos energia</li>
+              </ul>
+            </div>
+            <div id="customTips"></div>
+          </div>
+        </div>
+
+        <div class="stats-grid" style="margin-top: 2rem;">
+          <div class="stat-card">
+            <div class="stat-value" id="degradationRate">–</div>
+            <div class="stat-label">% de degradação por mês</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="projectedHealth">–</div>
+            <div class="stat-label">Saúde em 5 anos (%)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="cycleCount">–</div>
+            <div class="stat-label">Ciclos de recarga estimados</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="warrantyStatus">–</div>
+            <div class="stat-label">Garantia da bateria (8 anos ou 200 mil km)</div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    // Car database
+    // ---------------------------------------------------------------
+    // Catálogo dos elétricos (100% a bateria) da BYD vendidos no Brasil.
+    // Fonte: fichas técnicas oficiais da BYD Brasil (linha 2026,
+    // revisadas em 09/07/2026) – byd.com/br.
+    // battery: capacidade da bateria (kWh)
+    // range:   autonomia PBEV/Inmetro (km)
+    // mjkm:    consumo energético da etiqueta PBEV/Inmetro (MJ/km)
+    // acMax:   potência máxima de recarga AC aceita pelo carro (kW)
+    // dcMax:   potência máxima de recarga DC aceita pelo carro (kW)
+    // O consumo usado nos cálculos (kWh/100 km) é bateria ÷ autonomia PBEV,
+    // para que a autonomia estimada bata com a do Inmetro.
+    // ---------------------------------------------------------------
     const carDatabase = {
-      byd: {
-        'dolphin-premium': { name: 'Dolphin Premium', battery: 60.4, consumption: 13.5 },
-        'dolphin-standard': { name: 'Dolphin Standard', battery: 44.9, consumption: 13.2 },
-        'atto-3': { name: 'Atto 3', battery: 60.5, consumption: 15.6 },
-        'seal': { name: 'Seal', battery: 82.5, consumption: 14.8 },
-        'han': { name: 'Han EV', battery: 85.4, consumption: 16.2 }
+      'dolphin-mini': {
+        name: 'Dolphin Mini',
+        versions: {
+          'gl': { name: 'GL', battery: 30.08, range: 224, mjkm: 0.39, acMax: 6.6, dcMax: 30 },
+          'gs': { name: 'GS', battery: 38.88, range: 280, mjkm: 0.41, acMax: 6.6, dcMax: 40 }
+        }
       },
-      tesla: {
-        'model-3-rwd': { name: 'Model 3 RWD', battery: 60, consumption: 13.2 },
-        'model-3-lr': { name: 'Model 3 Long Range', battery: 82, consumption: 14.1 },
-        'model-y-rwd': { name: 'Model Y RWD', battery: 60, consumption: 15.5 },
-        'model-y-lr': { name: 'Model Y Long Range', battery: 82, consumption: 16.8 },
-        'model-s': { name: 'Model S', battery: 100, consumption: 18.1 }
+      'dolphin': {
+        name: 'Dolphin',
+        versions: {
+          'gs': { name: 'GS', battery: 44.9, range: 291, mjkm: 0.42, acMax: 6.6, dcMax: 60 }
+        }
       },
-      volkswagen: {
-        'id3': { name: 'ID.3', battery: 58, consumption: 15.4 },
-        'id4': { name: 'ID.4', battery: 77, consumption: 17.2 },
-        'id-buzz': { name: 'ID. Buzz', battery: 77, consumption: 20.5 }
+      'dolphin-se': {
+        name: 'Dolphin Special Edition',
+        versions: {
+          'se': { name: 'SE', battery: 45.12, range: 272, mjkm: 0.49, acMax: 6.6, dcMax: 80 }
+        }
       },
-      bmw: {
-        'i4': { name: 'i4 eDrive40', battery: 83.9, consumption: 16.1 },
-        'ix3': { name: 'iX3', battery: 80, consumption: 18.6 },
-        'ix': { name: 'iX xDrive50', battery: 111.5, consumption: 19.4 }
+      'dolphin-plus': {
+        name: 'Dolphin Plus',
+        versions: {
+          'plus': { name: 'Plus', battery: 60.48, range: 330, mjkm: 0.51, acMax: 11, dcMax: 80 }
+        }
       },
-      mercedes: {
-        'eqa': { name: 'EQA 250', battery: 66.5, consumption: 17.5 },
-        'eqb': { name: 'EQB 350', battery: 66.5, consumption: 18.1 },
-        'eqc': { name: 'EQC 400', battery: 80, consumption: 21.5 }
+      'yuan-pro': {
+        name: 'Yuan Pro',
+        versions: {
+          'pro': { name: 'Pro', battery: 45.12, range: 250, mjkm: 0.51, acMax: 6.6, dcMax: 65 }
+        }
       },
-      audi: {
-        'q4-etron': { name: 'Q4 e-tron', battery: 82, consumption: 17.8 },
-        'etron-gt': { name: 'e-tron GT', battery: 93.4, consumption: 19.6 }
+      'yuan-plus': {
+        name: 'Yuan Plus',
+        versions: {
+          'awd': { name: 'AWD', battery: 74.88, range: 378, mjkm: 0.58, acMax: 11, dcMax: 205 }
+        }
       },
-      hyundai: {
-        'kona': { name: 'Kona Electric', battery: 64, consumption: 14.3 },
-        'ioniq-5': { name: 'Ioniq 5', battery: 77.4, consumption: 16.7 },
-        'ioniq-6': { name: 'Ioniq 6', battery: 77.4, consumption: 13.9 }
+      'seal': {
+        name: 'Seal',
+        versions: {
+          'awd': { name: 'AWD', battery: 82.56, range: 372, mjkm: 0.62, acMax: 6.6, dcMax: 150 }
+        }
       },
-      kia: {
-        'niro-ev': { name: 'Niro EV', battery: 64.8, consumption: 14.7 },
-        'ev6': { name: 'EV6', battery: 77.4, consumption: 16.5 },
-        'ev9': { name: 'EV9', battery: 99.8, consumption: 20.2 }
+      'sealion-7': {
+        name: 'Sealion 7',
+        versions: {
+          'awd': { name: 'AWD', battery: 82.5, range: 360, mjkm: 0.66, acMax: 11, dcMax: 150 }
+        }
       },
-      nissan: {
-        'leaf': { name: 'Leaf', battery: 40, consumption: 16.5 },
-        'leaf-plus': { name: 'Leaf e+', battery: 62, consumption: 17.1 },
-        'ariya': { name: 'Ariya', battery: 87, consumption: 18.3 }
+      'han': {
+        name: 'Han',
+        versions: {
+          'awd': { name: 'AWD', battery: 85.4, range: 349, mjkm: 0.69, acMax: 6.6, dcMax: 120 }
+        }
+      },
+      'tan': {
+        name: 'Tan',
+        versions: {
+          'awd': { name: 'AWD 7 lugares', battery: 108.8, range: 430, mjkm: 0.73, acMax: 11, dcMax: 170 }
+        }
+      },
+      'custom': {
+        name: 'Personalizado',
+        versions: {
+          'custom': { name: 'Valores personalizados', custom: true }
+        }
       }
     };
 
-    // Initialize
-    let currentCar = carDatabase.byd['dolphin-premium'];
-    
+    const DEFAULT_SELECTION = { model: 'dolphin', version: 'gs' };
+    const STORAGE_KEY = 'evcalc-selected-car';
+
+    // Constantes de referência usadas nos cálculos
+    const KWH_PER_LITER_GASOLINE = 8.9;    // energia de 1 litro de gasolina
+    const GASOLINE_CAR_KM_PER_L = 11;     // carro compacto a gasolina de referência
+    const CO2_KG_PER_LITER_GASOLINE = 2.3; // emissão por litro de gasolina queimado
+    const CO2_KG_PER_KWH_BR_GRID = 0.06;  // fator médio da matriz elétrica brasileira
+    const AC_CHARGING_LOSS = 0.10;         // perdas típicas na recarga AC
+    const DC_CHARGING_LOSS = 0.05;         // perdas típicas na recarga DC
+    const DC_TAPER_START = 80;             // acima de 80% a recarga DC desacelera
+    const DC_TAPER_FACTOR = 0.35;          // fração da potência DC após 80%
+
+    let currentCar = null;
+
+    const fmt = (value, digits = 0) =>
+      Number(value).toLocaleString('pt-BR', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    const brl = value =>
+      Number(value).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    const num = id => parseFloat(document.getElementById(id).value);
+
+    function buildCar(modelId, versionId) {
+      const model = carDatabase[modelId];
+      const version = model.versions[versionId];
+      if (version.custom) {
+        const battery = num('customBattery') || 60;
+        const range = num('customRange') || 350;
+        return {
+          name: 'Veículo personalizado',
+          battery,
+          range,
+          consumption: (battery / range) * 100,
+          acMax: num('customAc') || 7,
+          dcMax: num('customDc') || 80
+        };
+      }
+      return {
+        ...version,
+        name: `BYD ${model.name} ${version.name}`,
+        consumption: (version.battery / version.range) * 100
+      };
+    }
+
     function toggleCarSelector() {
       const form = document.getElementById('carSelectorForm');
       form.style.display = form.style.display === 'none' ? 'block' : 'none';
     }
 
-    function updateModels() {
-      const brand = document.getElementById('carBrand').value;
+    function populateModels() {
       const modelSelect = document.getElementById('carModel');
       modelSelect.innerHTML = '';
-      
-      if (brand === 'custom') {
-        modelSelect.innerHTML = '<option value="custom">Custom Vehicle</option>';
-        showCustomInputs();
-      } else {
-        Object.keys(carDatabase[brand]).forEach(modelId => {
-          const option = document.createElement('option');
-          option.value = modelId;
-          option.textContent = carDatabase[brand][modelId].name;
-          modelSelect.appendChild(option);
-        });
+      Object.entries(carDatabase).forEach(([id, model]) => {
+        const option = document.createElement('option');
+        option.value = id;
+        option.textContent = id === 'custom' ? model.name : `BYD ${model.name}`;
+        modelSelect.appendChild(option);
+      });
+    }
+
+    function updateVersions(selectedVersion) {
+      const modelId = document.getElementById('carModel').value;
+      const versionSelect = document.getElementById('carVersion');
+      versionSelect.innerHTML = '';
+      Object.entries(carDatabase[modelId].versions).forEach(([id, version]) => {
+        const option = document.createElement('option');
+        option.value = id;
+        option.textContent = version.custom ? version.name : `${version.name} – ${fmt(version.battery, 1)} kWh`;
+        versionSelect.appendChild(option);
+      });
+      if (selectedVersion && carDatabase[modelId].versions[selectedVersion]) {
+        versionSelect.value = selectedVersion;
       }
-      
+      document.getElementById('customInputs').style.display = modelId === 'custom' ? 'block' : 'none';
       updateCarSpecs();
     }
 
     function updateCarSpecs() {
-      const brand = document.getElementById('carBrand').value;
-      const model = document.getElementById('carModel').value;
-      
-      if (brand === 'custom') {
-        currentCar = {
-          name: 'Custom Vehicle',
-          battery: parseFloat(document.getElementById('capacity').value || 60),
-          consumption: parseFloat(document.getElementById('consumption').value || 15)
-        };
-      } else {
-        currentCar = carDatabase[brand][model];
-        document.getElementById('capacity').value = currentCar.battery;
-        document.getElementById('consumption').value = currentCar.consumption;
-      }
-      
+      const modelId = document.getElementById('carModel').value;
+      const versionId = document.getElementById('carVersion').value;
+      currentCar = buildCar(modelId, versionId);
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ model: modelId, version: versionId }));
+      } catch (e) { /* armazenamento indisponível */ }
+
       document.getElementById('selectedCarName').textContent = currentCar.name;
-      document.getElementById('selectedCarSpecs').textContent = 
-        `${currentCar.battery} kWh • ${currentCar.consumption} kWh/100km`;
-      
-      updateRangeEstimate();
+      document.getElementById('selectedCarSpecs').textContent =
+        `${fmt(currentCar.battery, 1)} kWh • ${fmt(currentCar.range)} km (PBEV) • ${fmt(currentCar.consumption, 1)} kWh/100 km`;
+      document.getElementById('selectedCarCharging').textContent =
+        `Recarga máxima: AC ${fmt(currentCar.acMax, 1)} kW • DC ${fmt(currentCar.dcMax)} kW` +
+        (currentCar.mjkm ? ` • Etiqueta Inmetro: ${fmt(currentCar.mjkm, 2)} MJ/km` : '');
+
+      // Valores que dependem do veículo
+      document.getElementById('consumption').value = currentCar.consumption.toFixed(1);
+      document.getElementById('originalRange').value = Math.round(currentCar.range);
+      document.getElementById('currentRange').value = Math.round(currentCar.range * 0.95);
+
+      // Limpa resultados de outro veículo
+      document.querySelectorAll('.result').forEach(r => r.classList.remove('show'));
+      document.getElementById('chargingAnimation').classList.remove('show');
+
+      convertEfficiency();
+      calculateBatteryHealth();
     }
 
-    function switchTab(tabName) {
+    function switchTab(tabName, button) {
       document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
       document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
-      
-      event.target.classList.add('active');
+      button.classList.add('active');
       document.getElementById(tabName).classList.add('active');
+    }
+
+    function getCharger() {
+      const select = document.getElementById('chargingType');
+      const option = select.options[select.selectedIndex];
+      return { type: option.dataset.type, power: num('speed') };
     }
 
     function updateChargingSpeed() {
       const select = document.getElementById('chargingType');
+      document.getElementById('costChargeType').value = select.options[select.selectedIndex].dataset.type;
+      updateCostMode();
       const input = document.getElementById('speed');
-      
-      if (select.value === 'custom') {
+      if (select.value.startsWith('custom')) {
         input.style.display = 'block';
       } else {
         input.style.display = 'none';
@@ -811,361 +1007,564 @@
 
     function calculateTime() {
       const cap = currentCar.battery;
-      const cur = parseFloat(document.getElementById('current').value);
-      const tgt = parseFloat(document.getElementById('target').value);
-      const spd = parseFloat(document.getElementById('speed').value);
-      
-      const percentToAdd = tgt - cur;
-      const energyNeeded = (percentToAdd / 100) * cap;
-      const time = energyNeeded / spd;
-      const hours = Math.floor(time);
-      const minutes = Math.round((time - hours) * 60);
-      
-      // Show charging animation
+      const cur = num('current');
+      const tgt = num('target');
+      const charger = getCharger();
+      const result = document.getElementById('chargingResult');
+
+      if ([cur, tgt, charger.power].some(isNaN) || cur < 0 || tgt > 100 || tgt <= cur || charger.power <= 0) {
+        result.innerHTML = `<div class="result-item"><span class="result-label">⚠️ Verifique os valores: a bateria desejada deve ser maior que a atual (0–100%) e a potência maior que zero.</span></div>`;
+        result.classList.add('show');
+        return;
+      }
+
+      // A potência real é limitada pelo que o carro aceita
+      const carLimit = charger.type === 'dc' ? currentCar.dcMax : currentCar.acMax;
+      const effectivePower = Math.min(charger.power, carLimit);
+      const loss = charger.type === 'dc' ? DC_CHARGING_LOSS : AC_CHARGING_LOSS;
+
+      const energyNeeded = ((tgt - cur) / 100) * cap;
+      let hoursAtBattery;
+      if (charger.type === 'dc' && tgt > DC_TAPER_START) {
+        // Em DC a potência cai bastante acima de 80%
+        const fastPart = Math.max(0, DC_TAPER_START - cur) / 100 * cap;
+        const slowPart = (tgt - Math.max(cur, DC_TAPER_START)) / 100 * cap;
+        hoursAtBattery = fastPart / effectivePower + slowPart / (effectivePower * DC_TAPER_FACTOR);
+      } else {
+        hoursAtBattery = energyNeeded / effectivePower;
+      }
+      const time = hoursAtBattery / (1 - loss);
+      const energyFromGrid = energyNeeded / (1 - loss);
+      let hours = Math.floor(time);
+      let minutes = Math.round((time - hours) * 60);
+      if (minutes === 60) { hours += 1; minutes = 0; }
+
       const animation = document.getElementById('chargingAnimation');
       const batteryFill = document.getElementById('batteryFill');
       animation.classList.add('show');
       batteryFill.style.width = cur + '%';
-      setTimeout(() => {
-        batteryFill.style.width = tgt + '%';
-      }, 100);
-      
-      const result = document.getElementById('chargingResult');
+      setTimeout(() => { batteryFill.style.width = tgt + '%'; }, 100);
+
+      const limited = charger.power > carLimit;
       result.innerHTML = `
         <div class="result-item">
-          <span class="result-label">Charging Time</span>
-          <span class="result-value highlight">${hours}h ${minutes}min</span>
+          <span class="result-label">Tempo de recarga</span>
+          <span class="result-value highlight">${hours}h ${String(minutes).padStart(2, '0')}min</span>
         </div>
         <div class="result-item">
-          <span class="result-label">Energy to Add</span>
-          <span class="result-value">${energyNeeded.toFixed(1)} kWh</span>
+          <span class="result-label">Potência efetiva</span>
+          <span class="result-value">${fmt(effectivePower, 1)} kW${limited ? ' (limite do carro)' : ''}</span>
         </div>
         <div class="result-item">
-          <span class="result-label">Final Battery Level</span>
-          <span class="result-value">${tgt}%</span>
+          <span class="result-label">Energia adicionada à bateria</span>
+          <span class="result-value">${fmt(energyNeeded, 1)} kWh</span>
         </div>
         <div class="result-item">
-          <span class="result-label">Range Added</span>
-          <span class="result-value">${((energyNeeded / currentCar.consumption) * 100).toFixed(0)} km</span>
+          <span class="result-label">Energia retirada da rede</span>
+          <span class="result-value">${fmt(energyFromGrid, 1)} kWh</span>
         </div>
+        <div class="result-item">
+          <span class="result-label">Nível final da bateria</span>
+          <span class="result-value">${fmt(tgt)}%</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Autonomia adicionada</span>
+          <span class="result-value">${fmt((energyNeeded / currentCar.consumption) * 100)} km</span>
+        </div>
+        ${limited ? `<div class="result-note">O ${currentCar.name} aceita no máximo ${fmt(carLimit, 1)} kW em ${charger.type.toUpperCase()}, então o carregador de ${fmt(charger.power, 1)} kW não é aproveitado por inteiro.</div>` : ''}
+        ${charger.type === 'dc' && tgt > DC_TAPER_START ? `<div class="result-note">Acima de ${DC_TAPER_START}% a recarga DC fica bem mais lenta. Em viagens, costuma valer mais parar em ${DC_TAPER_START}%.</div>` : ''}
       `;
       result.classList.add('show');
     }
 
     function convertEfficiency() {
-      const consumption = parseFloat(document.getElementById('consumption').value);
+      const consumption = num('consumption');
+      if (!consumption || consumption <= 0) return;
       const kmPerKwh = 100 / consumption;
-      const mpge = (100 / consumption) * 33.7; // 33.7 kWh = 1 gallon gasoline equivalent
       const whPerKm = consumption * 10;
-      const miPerKwh = kmPerKwh * 0.621371;
-      
-      // Update main display
-      document.getElementById('kmPerKwhMain').textContent = kmPerKwh.toFixed(1);
-      document.getElementById('consumptionDisplay').textContent = consumption.toFixed(1);
-      
-      // Update stat cards
-      document.getElementById('mpgeValue').textContent = mpge.toFixed(0);
-      document.getElementById('whPerKmValue').textContent = whPerKm.toFixed(0);
-      document.getElementById('miPerKwhValue').textContent = miPerKwh.toFixed(1);
+      const mjPerKm = consumption / 100 * 3.6;
+      const kmPerLiterEquiv = kmPerKwh * KWH_PER_LITER_GASOLINE;
+
+      document.getElementById('kmPerKwhMain').textContent = fmt(kmPerKwh, 1);
+      document.getElementById('consumptionDisplay').textContent = fmt(consumption, 1);
+      document.getElementById('whPerKmValue').textContent = fmt(whPerKm);
+      document.getElementById('mjPerKmValue').textContent = fmt(mjPerKm, 2);
+      document.getElementById('kmlEquivValue').textContent = fmt(kmPerLiterEquiv, 1);
       updateRangeEstimate();
     }
-    
+
     function showDetailedEfficiency() {
-      const consumption = parseFloat(document.getElementById('consumption').value);
+      const consumption = num('consumption');
+      if (!consumption || consumption <= 0) return;
       const kmPerKwh = 100 / consumption;
-      const mpge = (100 / consumption) * 33.7;
-      const whPerKm = consumption * 10;
-      
+      const annualKm = 15000;
+      const annualKwh = annualKm / 100 * consumption;
+      const gasolineCo2 = annualKm / GASOLINE_CAR_KM_PER_L * CO2_KG_PER_LITER_GASOLINE;
+      const evCo2 = annualKwh * CO2_KG_PER_KWH_BR_GRID;
+      const vsPbev = (currentCar.consumption / consumption) * 100 - 100;
+      const rating = kmPerKwh < 5 ? 'Baixa' : kmPerKwh < 6.5 ? 'Média' : kmPerKwh < 8 ? 'Boa' : 'Excelente';
+
       const result = document.getElementById('efficiencyResult');
       result.innerHTML = `
         <div class="result-item">
-          <span class="result-label">Efficiency Rating</span>
-          <span class="result-value highlight">${kmPerKwh < 5 ? 'Low' : kmPerKwh < 7 ? 'Average' : kmPerKwh < 9 ? 'Good' : 'Excellent'}</span>
+          <span class="result-label">Classificação de eficiência</span>
+          <span class="result-value highlight">${rating}</span>
         </div>
         <div class="result-item">
-          <span class="result-label">Annual Energy (15,000 km)</span>
-          <span class="result-value">${(150 * consumption).toFixed(0)} kWh</span>
+          <span class="result-label">Energia por ano (15.000 km)</span>
+          <span class="result-value">${fmt(annualKwh)} kWh</span>
         </div>
         <div class="result-item">
-          <span class="result-label">CO₂ Savings vs Petrol</span>
-          <span class="result-value">~${(15000 * 0.12).toFixed(0)} kg/year</span>
+          <span class="result-label">CO₂ evitado vs. carro a gasolina</span>
+          <span class="result-value">~${fmt(gasolineCo2 - evCo2)} kg/ano</span>
         </div>
         <div class="result-item">
-          <span class="result-label">Efficiency vs Average EV</span>
-          <span class="result-value">${((kmPerKwh / 6.5) * 100 - 100).toFixed(0) > 0 ? '+' : ''}${((kmPerKwh / 6.5) * 100 - 100).toFixed(0)}%</span>
+          <span class="result-label">Seu consumo vs. PBEV do ${currentCar.name}</span>
+          <span class="result-value">${vsPbev > 0 ? '+' : ''}${fmt(vsPbev)}%</span>
+        </div>
+        <div class="result-note">
+          O CO₂ compara com um carro a gasolina que faz ${GASOLINE_CAR_KM_PER_L} km/l e considera a matriz elétrica brasileira, que é majoritariamente renovável.
+          Um valor positivo no último item indica que você está gastando menos energia que o ciclo PBEV.
         </div>
       `;
       result.classList.add('show');
     }
 
     function updateRangeEstimate() {
-      const consumption = parseFloat(document.getElementById('consumption').value) || currentCar.consumption;
+      const consumption = num('consumption') || currentCar.consumption;
       const range = (currentCar.battery / consumption) * 100;
-      document.getElementById('rangeEstimate').textContent = range.toFixed(0);
+      document.getElementById('rangeEstimate').textContent = fmt(range);
     }
 
-    function updateCostPreset() {
-      const currency = document.getElementById('currency').value;
-      const costInput = document.getElementById('cost');
-      
-      const presets = {
-        USD: 0.15,
-        EUR: 0.30,
-        IDR: 1450,
-        JPY: 30,
-        GBP: 0.28,
-        CNY: 0.60
+    // ---------------------------------------------------------------
+    // Tarifas residenciais (B1 convencional) por estado.
+    // tariff: tarifa homologada pela ANEEL (TE + TUSD), sem impostos, R$/kWh
+    //         – base de tarifas da ANEEL de 04/12/2026 (via calculakwh.com.br).
+    // icms:   alíquota de ICMS sobre a energia residencial (%).
+    // A tarifa final é calculada "por dentro", como na conta de luz:
+    //   tarifa ÷ (1 − ICMS − PIS/COFINS × (1 − ICMS))
+    // Não inclui bandeira tarifária, faixas de isenção de ICMS para baixo
+    // consumo nem a contribuição de iluminação pública (CIP/COSIP).
+    // ---------------------------------------------------------------
+    const PIS_COFINS = 0.06;
+    const DEFAULT_DC_PRICE = 2.50;
+    const COST_PREFS_KEY = 'evcalc-cost-prefs';
+
+    const stateTariffs = {
+      AC: { name: 'Acre', icms: 19, distributors: [{ name: 'Energisa Acre', tariff: 0.82971 }] },
+      AL: { name: 'Alagoas', icms: 20, distributors: [{ name: 'Equatorial Alagoas', tariff: 0.85141 }] },
+      AP: { name: 'Amapá', icms: 18, distributors: [{ name: 'CEA Equatorial', tariff: 0.82515 }] },
+      AM: { name: 'Amazonas', icms: 20, distributors: [{ name: 'Amazonas Energia', tariff: 0.87571 }] },
+      BA: { name: 'Bahia', icms: 20.5, distributors: [{ name: 'Neoenergia Coelba', tariff: 0.87773 }] },
+      CE: { name: 'Ceará', icms: 20, distributors: [{ name: 'Enel Ceará', tariff: 0.70175 }] },
+      DF: { name: 'Distrito Federal', icms: 20, distributors: [{ name: 'Neoenergia Brasília', tariff: 0.83429 }] },
+      ES: { name: 'Espírito Santo', icms: 17, distributors: [{ name: 'EDP Espírito Santo', tariff: 0.84371 }] },
+      GO: { name: 'Goiás', icms: 19, distributors: [{ name: 'Equatorial Goiás', tariff: 0.95439 }] },
+      MA: { name: 'Maranhão', icms: 23, distributors: [{ name: 'Equatorial Maranhão', tariff: 0.88884 }] },
+      MT: { name: 'Mato Grosso', icms: 17, distributors: [{ name: 'Energisa Mato Grosso', tariff: 0.89942 }] },
+      MS: { name: 'Mato Grosso do Sul', icms: 17, distributors: [{ name: 'Energisa Mato Grosso do Sul', tariff: 0.98660 }] },
+      MG: { name: 'Minas Gerais', icms: 18, distributors: [
+        { name: 'Cemig', tariff: 0.90329 },
+        { name: 'Energisa Minas Rio', tariff: 0.91899 }
+      ] },
+      PA: { name: 'Pará', icms: 19, distributors: [{ name: 'Equatorial Pará', tariff: 1.04322 }] },
+      PB: { name: 'Paraíba', icms: 20, distributors: [{ name: 'Energisa Paraíba', tariff: 0.70970 }] },
+      PR: { name: 'Paraná', icms: 19, distributors: [{ name: 'Copel', tariff: 0.76802 }] },
+      PE: { name: 'Pernambuco', icms: 20.5, distributors: [{ name: 'Neoenergia Pernambuco', tariff: 0.79886 }] },
+      PI: { name: 'Piauí', icms: 22.5, distributors: [{ name: 'Equatorial Piauí', tariff: 1.00533 }] },
+      RJ: { name: 'Rio de Janeiro', icms: 18, distributors: [
+        { name: 'Light', tariff: 0.88056 },
+        { name: 'Enel Rio', tariff: 1.06110 }
+      ] },
+      RN: { name: 'Rio Grande do Norte', icms: 20, distributors: [{ name: 'Neoenergia Cosern', tariff: 0.77580 }] },
+      RS: { name: 'Rio Grande do Sul', icms: 17, distributors: [
+        { name: 'CEEE Equatorial', tariff: 1.00431 },
+        { name: 'RGE', tariff: 0.94461 }
+      ] },
+      RO: { name: 'Rondônia', icms: 19.5, distributors: [{ name: 'Energisa Rondônia', tariff: 0.76244 }] },
+      RR: { name: 'Roraima', icms: 20, distributors: [{ name: 'Roraima Energia', tariff: 0.78947 }] },
+      SC: { name: 'Santa Catarina', icms: 17, distributors: [{ name: 'Celesc', tariff: 0.75975 }] },
+      SP: { name: 'São Paulo', icms: 18, distributors: [
+        { name: 'Enel São Paulo', tariff: 0.78938 },
+        { name: 'CPFL Paulista', tariff: 0.73945 },
+        { name: 'CPFL Piratininga', tariff: 0.75882 },
+        { name: 'EDP São Paulo', tariff: 0.80168 },
+        { name: 'CPFL Santa Cruz', tariff: 0.81258 },
+        { name: 'Energisa Sul-Sudeste', tariff: 0.81424 },
+        { name: 'Neoenergia Elektro', tariff: 0.89163 }
+      ] },
+      SE: { name: 'Sergipe', icms: 19, distributors: [{ name: 'Energisa Sergipe', tariff: 0.75461 }] },
+      TO: { name: 'Tocantins', icms: 20, distributors: [{ name: 'Energisa Tocantins', tariff: 0.99278 }] }
+    };
+
+    function tariffWithTaxes(tariff, icmsPercent) {
+      const icms = icmsPercent / 100;
+      return tariff / (1 - icms - PIS_COFINS * (1 - icms));
+    }
+
+    function loadCostPrefs() {
+      try { return JSON.parse(localStorage.getItem(COST_PREFS_KEY)) || {}; } catch (e) { return {}; }
+    }
+
+    function saveCostPrefs() {
+      const prefs = {
+        type: document.getElementById('costChargeType').value,
+        state: document.getElementById('state').value,
+        distributor: document.getElementById('distributor').value,
+        solar: document.getElementById('solar').checked,
+        dcCost: document.getElementById('dcCost').value
       };
-      
-      costInput.value = presets[currency] || 0.15;
+      try { localStorage.setItem(COST_PREFS_KEY, JSON.stringify(prefs)); } catch (e) { /* indisponível */ }
     }
 
-    function updateLocationCost() {
-      const location = document.getElementById('location').value;
-      const currency = document.getElementById('currency').value;
-      const costInput = document.getElementById('cost');
-      
-      if (location !== 'custom') {
-        const multipliers = {
-          home: 1,
-          public: 1.5,
-          fast: 2.5
-        };
-        
-        const baseCost = {
-          USD: 0.15,
-          EUR: 0.30,
-          IDR: 1450,
-          JPY: 30,
-          GBP: 0.28,
-          CNY: 0.60
-        };
-        
-        costInput.value = (baseCost[currency] * multipliers[location]).toFixed(2);
+    function populateStates() {
+      const select = document.getElementById('state');
+      select.innerHTML = '';
+      Object.entries(stateTariffs)
+        .sort((a, b) => a[1].name.localeCompare(b[1].name, 'pt-BR'))
+        .forEach(([uf, st]) => {
+          const option = document.createElement('option');
+          option.value = uf;
+          option.textContent = `${st.name} (${uf})`;
+          select.appendChild(option);
+        });
+    }
+
+    function updateDistributors(selectedIndex) {
+      const st = stateTariffs[document.getElementById('state').value];
+      const select = document.getElementById('distributor');
+      select.innerHTML = '';
+      st.distributors.forEach((d, i) => {
+        const option = document.createElement('option');
+        option.value = i;
+        option.textContent = d.name;
+        select.appendChild(option);
+      });
+      if (selectedIndex !== undefined && st.distributors[selectedIndex]) select.value = selectedIndex;
+      select.disabled = st.distributors.length === 1;
+      applyStateTariff();
+    }
+
+    function applyStateTariff() {
+      const st = stateTariffs[document.getElementById('state').value];
+      const d = st.distributors[document.getElementById('distributor').value];
+      const finalTariff = tariffWithTaxes(d.tariff, st.icms);
+      document.getElementById('acCost').value = finalTariff.toFixed(2);
+      document.getElementById('tariffNote').textContent =
+        `${d.name}: R$ ${fmt(d.tariff, 4)}/kWh (tarifa ANEEL sem impostos) + ICMS ${fmt(st.icms, 1)}% + PIS/COFINS ~${fmt(PIS_COFINS * 100)}% ` +
+        `≈ R$ ${fmt(finalTariff, 2)}/kWh. Não inclui bandeira tarifária nem iluminação pública; confira na sua conta de luz e ajuste se precisar.`;
+      saveCostPrefs();
+    }
+
+    function updateSolar() {
+      const solar = document.getElementById('solar').checked;
+      document.getElementById('acCost').disabled = solar;
+      document.getElementById('state').disabled = solar;
+      const distributor = document.getElementById('distributor');
+      distributor.disabled = solar || distributor.options.length <= 1;
+      saveCostPrefs();
+    }
+
+    function updateCostMode() {
+      const type = document.getElementById('costChargeType').value;
+      document.getElementById('acCostInputs').style.display = type === 'ac' ? 'block' : 'none';
+      document.getElementById('dcCostInputs').style.display = type === 'dc' ? 'block' : 'none';
+      document.getElementById('costResult').classList.remove('show');
+      saveCostPrefs();
+    }
+
+    function initCost() {
+      const prefs = loadCostPrefs();
+      populateStates();
+      document.getElementById('state').value = stateTariffs[prefs.state] ? prefs.state : 'SP';
+      if (prefs.dcCost !== undefined && prefs.dcCost !== '') document.getElementById('dcCost').value = prefs.dcCost;
+      document.getElementById('solar').checked = !!prefs.solar;
+      document.getElementById('costChargeType').value = prefs.type === 'dc' ? 'dc' : 'ac';
+      updateDistributors(prefs.distributor !== undefined ? Number(prefs.distributor) : undefined);
+      updateSolar();
+      updateCostMode();
+    }
+
+    function getCostPerKwh() {
+      const type = document.getElementById('costChargeType').value;
+      if (type === 'dc') {
+        return { type, price: num('dcCost'), solar: false, label: 'Recarga rápida DC' };
       }
+      const solar = document.getElementById('solar').checked;
+      const st = stateTariffs[document.getElementById('state').value];
+      const d = st.distributors[document.getElementById('distributor').value];
+      return {
+        type,
+        price: solar ? 0 : num('acCost'),
+        solar,
+        label: solar ? 'Energia solar' : `${d.name} (${document.getElementById('state').value})`
+      };
     }
 
     function calculateCost() {
       const cap = currentCar.battery;
-      const cur = parseFloat(document.getElementById('current').value);
-      const tgt = parseFloat(document.getElementById('target').value);
-      const cost = parseFloat(document.getElementById('cost').value);
-      const currency = document.getElementById('currency').value;
-      
-      const percentToAdd = tgt - cur;
-      const energyNeeded = (percentToAdd / 100) * cap;
-      const totalCost = energyNeeded * cost;
-      const fullChargeCost = cap * cost;
-      const costPer100km = currentCar.consumption * cost;
-      
-      const currencySymbols = {
-        USD: '$',
-        EUR: '€',
-        IDR: 'Rp ',
-        JPY: '¥',
-        GBP: '£',
-        CNY: '¥'
-      };
-      
-      const symbol = currencySymbols[currency];
-      
+      const cur = num('current');
+      const tgt = num('target');
+      const { type, price, solar, label } = getCostPerKwh();
+      const gasPrice = num('gasPrice');
+      const consumption = num('consumption') || currentCar.consumption;
       const result = document.getElementById('costResult');
+
+      if ([cur, tgt, price].some(isNaN) || price < 0 || tgt <= cur) {
+        result.innerHTML = `<div class="result-item"><span class="result-label">⚠️ Verifique o preço do kWh e os percentuais de bateria na aba Recarga (o desejado deve ser maior que o atual).</span></div>`;
+        result.classList.add('show');
+        return;
+      }
+
+      // Paga-se a energia que sai da rede/carregador, incluindo as perdas de recarga
+      const loss = type === 'dc' ? DC_CHARGING_LOSS : AC_CHARGING_LOSS;
+      const gridFactor = 1 / (1 - loss);
+      const energyNeeded = ((tgt - cur) / 100) * cap;
+      const totalCost = energyNeeded * gridFactor * price;
+      const fullChargeCost = cap * gridFactor * price;
+      const costPer100km = consumption * gridFactor * price;
+      const gasPer100km = gasPrice > 0 ? (100 / GASOLINE_CAR_KM_PER_L) * gasPrice : null;
+
       result.innerHTML = `
         <div class="result-item">
-          <span class="result-label">Charging Cost</span>
-          <span class="result-value highlight">${symbol}${totalCost.toFixed(2)}</span>
+          <span class="result-label">Tarifa usada</span>
+          <span class="result-value">${label}: R$ ${fmt(price, 2)}/kWh</span>
         </div>
         <div class="result-item">
-          <span class="result-label">Full Charge Cost (0-100%)</span>
-          <span class="result-value">${symbol}${fullChargeCost.toFixed(2)}</span>
+          <span class="result-label">Custo desta recarga (${fmt(cur)}% → ${fmt(tgt)}%)</span>
+          <span class="result-value highlight">${brl(totalCost)}</span>
         </div>
         <div class="result-item">
-          <span class="result-label">Cost per 100 km</span>
-          <span class="result-value">${symbol}${costPer100km.toFixed(2)}</span>
+          <span class="result-label">Recarga completa (0–100%)</span>
+          <span class="result-value">${brl(fullChargeCost)}</span>
         </div>
         <div class="result-item">
-          <span class="result-label">Cost per km</span>
-          <span class="result-value">${symbol}${(costPer100km / 100).toFixed(3)}</span>
+          <span class="result-label">Custo a cada 100 km</span>
+          <span class="result-value">${brl(costPer100km)}</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Custo por km</span>
+          <span class="result-value">R$ ${fmt(costPer100km / 100, 3)}</span>
+        </div>
+        ${gasPer100km ? `
+        <div class="result-item">
+          <span class="result-label">Carro a gasolina (${GASOLINE_CAR_KM_PER_L} km/l) a cada 100 km</span>
+          <span class="result-value">${brl(gasPer100km)}</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">${gasPer100km >= costPer100km ? 'Economia' : 'Gasto a mais'} em 15.000 km/ano vs. gasolina</span>
+          <span class="result-value" style="color: ${gasPer100km >= costPer100km ? '#4caf50' : '#ff9800'};">${brl(Math.abs(gasPer100km - costPer100km) * 150)}</span>
+        </div>` : ''}
+        <div class="result-note">
+          ${solar
+            ? 'Com energia solar, a recarga não tem custo por kWh. O cálculo não considera o investimento no sistema nem a taxa mínima da conta de luz.'
+            : `Inclui ~${fmt(loss * 100)}% de perdas na recarga ${type.toUpperCase()} (${fmt(energyNeeded * gridFactor, 1)} kWh retirados da rede para ${fmt(energyNeeded, 1)} kWh na bateria).`}
         </div>
       `;
       result.classList.add('show');
     }
 
     function calculateTrip() {
-      const distance = parseFloat(document.getElementById('tripDistance').value);
-      const startBattery = parseFloat(document.getElementById('tripStart').value);
-      const minBattery = parseFloat(document.getElementById('tripMin').value);
-      
-      const consumption = currentCar.consumption;
+      const distance = num('tripDistance');
+      const startBattery = num('tripStart');
+      const minBattery = num('tripMin');
+      const result = document.getElementById('tripResult');
+
+      if ([distance, startBattery, minBattery].some(isNaN) || distance < 0 || startBattery > 100 || minBattery < 0) {
+        result.innerHTML = `<div class="result-item"><span class="result-label">⚠️ Verifique a distância e os percentuais de bateria.</span></div>`;
+        result.classList.add('show');
+        return;
+      }
+
+      const consumption = num('consumption') || currentCar.consumption;
       const battery = currentCar.battery;
-      
+      const kmPerPercent = battery / consumption;  // km rodados com 1% de bateria
+
       const energyNeeded = (distance / 100) * consumption;
       const batteryPercentNeeded = (energyNeeded / battery) * 100;
       const arrivalBattery = startBattery - batteryPercentNeeded;
-      
-      const result = document.getElementById('tripResult');
-      
+
       if (arrivalBattery < minBattery) {
-        const chargingNeeded = minBattery - arrivalBattery;
-        const rangeWithStart = (startBattery / 100) * battery / consumption * 100;
-        const stopDistance = rangeWithStart * 0.8; // Stop at 80% of range for safety
-        
+        // Para na estrada quando chegar ao mínimo e recarrega até 80% (DC)
+        const usablePerLeg = Math.max(0, 80 - minBattery);
+        const firstLegKm = Math.max(0, startBattery - minBattery) * kmPerPercent;
+        const remainingKm = Math.max(0, distance - firstLegKm);
+        const stops = usablePerLeg > 0 ? Math.max(1, Math.ceil((remainingKm / kmPerPercent - 0.0001) / usablePerLeg)) : null;
+        const lastLegPercent = remainingKm / kmPerPercent - (stops - 1) * usablePerLeg;
+        const chargeTo = Math.min(100, minBattery + lastLegPercent);
+
         result.innerHTML = `
           <div class="result-item">
-            <span class="result-label">⚠️ Charging Required</span>
-            <span class="result-value highlight">Yes</span>
+            <span class="result-label">⚠️ Precisa recarregar no caminho</span>
+            <span class="result-value highlight">Sim</span>
           </div>
           <div class="result-item">
-            <span class="result-label">Arrival Battery (without charging)</span>
-            <span class="result-value" style="color: #ff5252;">${arrivalBattery.toFixed(1)}%</span>
+            <span class="result-label">Bateria na chegada (sem recarregar)</span>
+            <span class="result-value" style="color: #ff5252;">${fmt(arrivalBattery, 1)}%</span>
           </div>
           <div class="result-item">
-            <span class="result-label">Suggested Charging Stop</span>
-            <span class="result-value">After ${stopDistance.toFixed(0)} km</span>
+            <span class="result-label">Primeira parada para recarga</span>
+            <span class="result-value">Antes de ${fmt(firstLegKm)} km</span>
           </div>
           <div class="result-item">
-            <span class="result-label">Charge to at least</span>
-            <span class="result-value">${(batteryPercentNeeded + minBattery).toFixed(0)}%</span>
+            <span class="result-label">Número de paradas (recarregando até 80%)</span>
+            <span class="result-value">${stops ?? '–'}</span>
+          </div>
+          ${stops === 1 ? `
+          <div class="result-item">
+            <span class="result-label">Na parada, carregue até pelo menos</span>
+            <span class="result-value">${fmt(Math.ceil(chargeTo))}%</span>
+          </div>` : ''}
+          <div class="result-item">
+            <span class="result-label">Energia total da viagem</span>
+            <span class="result-value">${fmt(energyNeeded, 1)} kWh</span>
           </div>
         `;
       } else {
         result.innerHTML = `
           <div class="result-item">
-            <span class="result-label">Trip Feasible</span>
-            <span class="result-value highlight" style="color: #4caf50;">✓ Yes</span>
+            <span class="result-label">Viagem possível sem recarga</span>
+            <span class="result-value highlight" style="color: #4caf50;">✓ Sim</span>
           </div>
           <div class="result-item">
-            <span class="result-label">Energy Consumption</span>
-            <span class="result-value">${energyNeeded.toFixed(1)} kWh</span>
+            <span class="result-label">Energia consumida</span>
+            <span class="result-value">${fmt(energyNeeded, 1)} kWh</span>
           </div>
           <div class="result-item">
-            <span class="result-label">Battery at Arrival</span>
-            <span class="result-value">${arrivalBattery.toFixed(1)}%</span>
+            <span class="result-label">Bateria na chegada</span>
+            <span class="result-value">${fmt(arrivalBattery, 1)}%</span>
           </div>
           <div class="result-item">
-            <span class="result-label">Range Reserve</span>
-            <span class="result-value">${((arrivalBattery / 100) * battery / consumption * 100).toFixed(0)} km</span>
+            <span class="result-label">Autonomia de reserva</span>
+            <span class="result-value">${fmt(arrivalBattery * kmPerPercent)} km</span>
           </div>
         `;
       }
-      
+      result.innerHTML += `<div class="result-note">Usa o consumo de ${fmt(consumption, 1)} kWh/100 km da aba Eficiência. Em rodovia a 110 km/h, o consumo costuma ser maior que o PBEV.</div>`;
+
       result.classList.add('show');
     }
 
     function calculateBatteryHealth() {
-      const vehicleAge = parseFloat(document.getElementById('vehicleAge').value) || 0;
-      const totalDistance = parseFloat(document.getElementById('totalDistance').value) || 0;
-      const currentRange = parseFloat(document.getElementById('currentRange').value) || 425;
-      const originalRange = parseFloat(document.getElementById('originalRange').value) || 447;
-      
-      // Calculate health based on range
-      const healthFromRange = (currentRange / originalRange) * 100;
-      
-      // Calculate estimated cycles
-      const avgRangePerCharge = 300; // km
+      const vehicleAge = num('vehicleAge') || 0;
+      const totalDistance = num('totalDistance') || 0;
+      const originalRange = num('originalRange') || currentCar.range;
+      const currentRange = num('currentRange') || originalRange;
+
+      const healthFromRange = Math.min(100, (currentRange / originalRange) * 100);
+
+      // Ciclos estimados: em média, cada recarga repõe ~2/3 da autonomia
+      const avgRangePerCharge = currentCar.range * 0.67;
       const estimatedCycles = totalDistance / avgRangePerCharge;
-      
-      // Industry average degradation: 2-3% per year, or 0.17-0.25% per month
+
+      // Média do setor: 2–3% ao ano (0,17–0,25% ao mês)
       const monthlyDegradation = (100 - healthFromRange) / (vehicleAge || 1);
       const yearlyDegradation = monthlyDegradation * 12;
-      
-      // Project future health
-      const projectedMonths = 60; // 5 years
-      const projectedHealth = Math.max(70, healthFromRange - (monthlyDegradation * (projectedMonths - vehicleAge)));
-      
-      // Current capacity
+
+      const projectedMonths = 60; // 5 anos
+      const projectedHealth = Math.max(70, healthFromRange - (monthlyDegradation * Math.max(0, projectedMonths - vehicleAge)));
+
       const currentCapacity = (healthFromRange / 100) * currentCar.battery;
-      
-      // Update displays
-      document.getElementById('batteryHealthDisplay').textContent = healthFromRange.toFixed(0);
-      document.getElementById('currentCapacityDisplay').textContent = currentCapacity.toFixed(1);
-      document.getElementById('degradationRate').textContent = monthlyDegradation.toFixed(2);
-      document.getElementById('projectedHealth').textContent = projectedHealth.toFixed(0);
-      document.getElementById('cycleCount').textContent = Math.round(estimatedCycles);
-      
-      // Warranty check (typically 70% after 8 years)
+
+      document.getElementById('batteryHealthDisplay').textContent = fmt(healthFromRange);
+      document.getElementById('currentCapacityDisplay').textContent = fmt(currentCapacity, 1);
+      document.getElementById('degradationRate').textContent = fmt(monthlyDegradation, 2);
+      document.getElementById('projectedHealth').textContent = fmt(projectedHealth);
+      document.getElementById('cycleCount').textContent = fmt(Math.round(estimatedCycles));
+
+      // Garantia da bateria BYD Brasil: 8 anos ou 200.000 km (o que vier primeiro),
+      // considerando mínimo de 70% de saúde
       const warrantyThreshold = 70;
-      const warrantyMonths = 96; // 8 years
-      const projectedHealthAtWarranty = healthFromRange - (monthlyDegradation * (warrantyMonths - vehicleAge));
-      document.getElementById('warrantyStatus').textContent = projectedHealthAtWarranty >= warrantyThreshold ? '✓' : '⚠️';
-      
-      // Update health color
+      const warrantyMonths = 96;
+      const warrantyKm = 200000;
+      const warrantyStatus = document.getElementById('warrantyStatus');
+      if (vehicleAge >= warrantyMonths || totalDistance >= warrantyKm) {
+        warrantyStatus.textContent = 'Expirada';
+      } else {
+        const kmPerMonth = vehicleAge > 0 ? totalDistance / vehicleAge : 0;
+        const monthsLeftByKm = kmPerMonth > 0 ? (warrantyKm - totalDistance) / kmPerMonth : Infinity;
+        const warrantyEndMonth = Math.min(warrantyMonths, vehicleAge + monthsLeftByKm);
+        const projectedHealthAtWarranty = healthFromRange - (monthlyDegradation * Math.max(0, warrantyEndMonth - vehicleAge));
+        warrantyStatus.textContent = projectedHealthAtWarranty >= warrantyThreshold ? '✓' : '⚠️';
+      }
+
       const healthDisplay = document.getElementById('batteryHealthDisplay');
       if (healthFromRange >= 90) {
-        healthDisplay.style.color = '#4caf50'; // Green
+        healthDisplay.style.color = '#4caf50';
       } else if (healthFromRange >= 80) {
-        healthDisplay.style.color = '#8bc34a'; // Light green
+        healthDisplay.style.color = '#8bc34a';
       } else if (healthFromRange >= 70) {
-        healthDisplay.style.color = '#ff9800'; // Orange
+        healthDisplay.style.color = '#ff9800';
       } else {
-        healthDisplay.style.color = '#f44336'; // Red
+        healthDisplay.style.color = '#f44336';
       }
-      
-      // Generate detailed results
+
+      const comparison = yearlyDegradation <= 2.5 ? 'Melhor' : yearlyDegradation <= 3 ? 'Na média' : 'Acima da média';
       const result = document.getElementById('batteryHealthResult');
       result.innerHTML = `
         <div class="result-item">
-          <span class="result-label">Annual Degradation Rate</span>
-          <span class="result-value">${yearlyDegradation.toFixed(1)}%</span>
+          <span class="result-label">Degradação anual</span>
+          <span class="result-value">${fmt(yearlyDegradation, 1)}%</span>
         </div>
         <div class="result-item">
-          <span class="result-label">Degradation vs Industry Avg</span>
-          <span class="result-value ${yearlyDegradation <= 2.5 ? 'highlight' : ''}" style="${yearlyDegradation > 3 ? 'color: #ff9800;' : ''}">${yearlyDegradation <= 2.5 ? 'Better' : yearlyDegradation <= 3 ? 'Average' : 'Higher'}</span>
+          <span class="result-label">Degradação vs. média do setor</span>
+          <span class="result-value ${yearlyDegradation <= 2.5 ? 'highlight' : ''}" style="${yearlyDegradation > 3 ? 'color: #ff9800;' : ''}">${comparison}</span>
         </div>
         <div class="result-item">
-          <span class="result-label">Estimated Total Cycles</span>
-          <span class="result-value">${Math.round(estimatedCycles)} / ~2000</span>
+          <span class="result-label">Ciclos totais estimados</span>
+          <span class="result-value">${fmt(Math.round(estimatedCycles))} / ~3.000 (Blade LFP)</span>
         </div>
         <div class="result-item">
-          <span class="result-label">Range Loss</span>
-          <span class="result-value">${(originalRange - currentRange).toFixed(0)} km</span>
+          <span class="result-label">Autonomia perdida</span>
+          <span class="result-value">${fmt(Math.max(0, originalRange - currentRange))} km</span>
         </div>
       `;
-      result.style.display = 'block';
-      
-      // Generate custom tips based on health
+      result.classList.add('show');
+
       generateCustomTips(healthFromRange, yearlyDegradation, estimatedCycles);
     }
-    
+
     function generateCustomTips(health, degradationRate, cycles) {
       const tipsDiv = document.getElementById('customTips');
-      let tips = '<div style="margin-bottom: 1rem;"><strong style="color: #2196f3;">🎯 Personalized Recommendations:</strong><ul style="margin: 0.5rem 0; padding-left: 1.5rem;">';
-      
+      let tips = '<div style="margin-bottom: 1rem;"><strong style="color: #2196f3;">🎯 Recomendações para você:</strong><ul style="margin: 0.5rem 0; padding-left: 1.5rem;">';
+
       if (degradationRate > 3) {
-        tips += '<li style="color: #ff9800;">⚠️ Higher than average degradation detected - consider more AC charging instead of DC fast charging</li>';
+        tips += '<li style="color: #ff9800;">⚠️ Degradação acima da média: prefira recarga AC à recarga rápida DC</li>';
       }
-      
       if (health < 85) {
-        tips += '<li>Consider battery conditioning: charge to 100% once a month to recalibrate BMS</li>';
+        tips += '<li>Uma vez por mês, carregue até 100% para recalibrar o BMS (importante em baterias LFP)</li>';
       }
-      
       if (cycles > 500) {
-        tips += '<li>High cycle count - prioritize shallow cycles (40-60%) when possible</li>';
+        tips += '<li>Muitos ciclos: sempre que possível, faça recargas curtas (entre 40% e 60%)</li>';
       }
-      
       if (health > 95) {
-        tips += '<li style="color: #4caf50;">✨ Excellent battery health! Keep up your current charging habits</li>';
+        tips += '<li style="color: #4caf50;">✨ Bateria em ótimo estado! Mantenha seus hábitos de recarga</li>';
       }
-      
-      tips += '<li>Optimal charging speed for battery longevity: 6-11 kW AC charging</li>';
+      tips += `<li>Para o ${currentCar.name}, a recarga AC mais eficiente é a de ${fmt(currentCar.acMax, 1)} kW (o máximo que ele aceita)</li>`;
       tips += '</ul></div>';
-      
+
       tipsDiv.innerHTML = tips;
     }
 
-    // Initialize hidden capacity field
-    const capacityInput = document.createElement('input');
-    capacityInput.type = 'hidden';
-    capacityInput.id = 'capacity';
-    capacityInput.value = currentCar.battery;
-    document.body.appendChild(capacityInput);
+    // ---------------- Inicialização ----------------
+    (function init() {
+      let saved = DEFAULT_SELECTION;
+      try {
+        const stored = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (stored && carDatabase[stored.model] && carDatabase[stored.model].versions[stored.version]) {
+          saved = stored;
+        }
+      } catch (e) { /* usa o padrão */ }
 
-    // Update range on load
-    updateRangeEstimate();
-    // Calculate initial efficiency values
-    convertEfficiency();
-    // Calculate initial battery health
-    calculateBatteryHealth();
+      initCost();
+      populateModels();
+      document.getElementById('carModel').value = saved.model;
+      updateVersions(saved.version);
+    })();
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js').catch(() => {});
+    }
   </script>
 </body>
 </html>
