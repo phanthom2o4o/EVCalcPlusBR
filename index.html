@@ -122,6 +122,10 @@
       line-height: 1.5;
     }
 
+    .est-note {
+      color: #ffd54f;
+    }
+
     .card {
       background: rgba(255, 255, 255, 0.05);
       backdrop-filter: blur(10px);
@@ -433,7 +437,7 @@
         <div class="logo-icon">⚡</div>
         EVCalcPlusBR
       </h1>
-      <p class="subtitle">Calculadora avançada de recarga para elétricos BYD no Brasil</p>
+      <p class="subtitle">Calculadora de recarga, custo e viagem para os carros elétricos vendidos no Brasil</p>
     </header>
 
     <div class="car-selector">
@@ -441,15 +445,20 @@
         <div class="car-info">
           <div class="car-icon">🚗</div>
           <div class="car-details">
-            <h3 id="selectedCarName">BYD</h3>
+            <h3 id="selectedCarName"></h3>
             <p id="selectedCarSpecs"></p>
             <p id="selectedCarCharging" class="spec-note"></p>
+            <p id="selectedCarEstimate" class="spec-note est-note" style="display: none;"></p>
           </div>
         </div>
         <button class="btn-secondary" onclick="toggleCarSelector()">Trocar veículo</button>
       </div>
 
       <div id="carSelectorForm" style="display: none;">
+        <div class="input-group">
+          <label for="carBrand">Marca</label>
+          <select id="carBrand" onchange="updateModels()"></select>
+        </div>
         <div class="input-row">
           <div class="input-group">
             <label for="carModel">Modelo</label>
@@ -485,7 +494,8 @@
         </div>
 
         <p class="spec-note">
-          Bateria, autonomia PBEV/Inmetro e potências de recarga conforme as fichas técnicas da BYD Brasil (linha 2026).
+          Todos os carros 100% elétricos da Tabela PBEV 2026 do Inmetro (atualização de 09/12/2026). Autonomia e consumo são os oficiais do Inmetro;
+          bateria e potências de recarga vêm das fichas técnicas e, quando não confirmadas, aparecem marcadas com ≈ (estimadas).
           Na prática, os valores variam com o estilo de condução, a velocidade, o ar-condicionado e a temperatura.
         </p>
       </div>
@@ -751,7 +761,7 @@
               <strong style="color: #2196f3;">🔌 Dicas de recarga:</strong>
               <ul style="margin: 0.5rem 0; padding-left: 1.5rem;">
                 <li>No dia a dia, mantenha a bateria entre 20% e 80%</li>
-                <li>Carregue até 100% apenas antes de viagens longas (as baterias Blade LFP da BYD toleram bem 100% de vez em quando)</li>
+                <li>Carregue até 100% apenas antes de viagens longas (baterias LFP, como as Blade da BYD, toleram bem 100% de vez em quando; confira a recomendação do fabricante)</li>
                 <li>Prefira a recarga AC para o uso diário e deixe a DC para viagens</li>
                 <li>Evite deixar a bateria parada por muito tempo em 0% ou 100%</li>
               </ul>
@@ -784,98 +794,25 @@
           </div>
           <div class="stat-card">
             <div class="stat-value" id="warrantyStatus">–</div>
-            <div class="stat-label">Garantia da bateria (8 anos ou 200 mil km)</div>
+            <div class="stat-label" id="warrantyLabel">Garantia da bateria</div>
           </div>
         </div>
       </div>
     </div>
   </div>
 
+  <script src="cars.js"></script>
   <script>
-    // ---------------------------------------------------------------
-    // Catálogo dos elétricos (100% a bateria) da BYD vendidos no Brasil.
-    // Fonte: fichas técnicas oficiais da BYD Brasil (linha 2026,
-    // revisadas em 09/07/2026) – byd.com/br.
-    // battery: capacidade da bateria (kWh)
-    // range:   autonomia PBEV/Inmetro (km)
-    // mjkm:    consumo energético da etiqueta PBEV/Inmetro (MJ/km)
-    // acMax:   potência máxima de recarga AC aceita pelo carro (kW)
-    // dcMax:   potência máxima de recarga DC aceita pelo carro (kW)
-    // O consumo usado nos cálculos (kWh/100 km) é bateria ÷ autonomia PBEV,
-    // para que a autonomia estimada bata com a do Inmetro.
-    // ---------------------------------------------------------------
-    const carDatabase = {
-      'dolphin-mini': {
-        name: 'Dolphin Mini',
-        versions: {
-          'gl': { name: 'GL', battery: 30.08, range: 224, mjkm: 0.39, acMax: 6.6, dcMax: 30 },
-          'gs': { name: 'GS', battery: 38.88, range: 280, mjkm: 0.41, acMax: 6.6, dcMax: 40 }
-        }
-      },
-      'dolphin': {
-        name: 'Dolphin',
-        versions: {
-          'gs': { name: 'GS', battery: 44.9, range: 291, mjkm: 0.42, acMax: 6.6, dcMax: 60 }
-        }
-      },
-      'dolphin-se': {
-        name: 'Dolphin Special Edition',
-        versions: {
-          'se': { name: 'SE', battery: 45.12, range: 272, mjkm: 0.49, acMax: 6.6, dcMax: 80 }
-        }
-      },
-      'dolphin-plus': {
-        name: 'Dolphin Plus',
-        versions: {
-          'plus': { name: 'Plus', battery: 60.48, range: 330, mjkm: 0.51, acMax: 11, dcMax: 80 }
-        }
-      },
-      'yuan-pro': {
-        name: 'Yuan Pro',
-        versions: {
-          'pro': { name: 'Pro', battery: 45.12, range: 250, mjkm: 0.51, acMax: 6.6, dcMax: 65 }
-        }
-      },
-      'yuan-plus': {
-        name: 'Yuan Plus',
-        versions: {
-          'awd': { name: 'AWD', battery: 74.88, range: 378, mjkm: 0.58, acMax: 11, dcMax: 205 }
-        }
-      },
-      'seal': {
-        name: 'Seal',
-        versions: {
-          'awd': { name: 'AWD', battery: 82.56, range: 372, mjkm: 0.62, acMax: 6.6, dcMax: 150 }
-        }
-      },
-      'sealion-7': {
-        name: 'Sealion 7',
-        versions: {
-          'awd': { name: 'AWD', battery: 82.5, range: 360, mjkm: 0.66, acMax: 11, dcMax: 150 }
-        }
-      },
-      'han': {
-        name: 'Han',
-        versions: {
-          'awd': { name: 'AWD', battery: 85.4, range: 349, mjkm: 0.69, acMax: 6.6, dcMax: 120 }
-        }
-      },
-      'tan': {
-        name: 'Tan',
-        versions: {
-          'awd': { name: 'AWD 7 lugares', battery: 108.8, range: 430, mjkm: 0.73, acMax: 11, dcMax: 170 }
-        }
-      },
-      'custom': {
-        name: 'Personalizado',
-        versions: {
-          'custom': { name: 'Valores personalizados', custom: true }
-        }
-      }
+    // Catálogo completo em cars.js (carDatabase: marca → modelo → versão).
+    // Opção para qualquer outro veículo, com valores digitados pelo usuário:
+    carDatabase.custom = {
+      name: 'Outro veículo (personalizado)',
+      models: { custom: { name: 'Valores personalizados', versions: { custom: { name: 'Personalizado', custom: true } } } }
     };
 
-    const DEFAULT_SELECTION = { model: 'dolphin', version: 'gs' };
-    const STORAGE_KEY = 'evcalc-selected-car';
+    const DEFAULT_SELECTION = { brand: 'byd', model: 'dolphin', version: 'gs' };
+    const STORAGE_KEY = 'evcalc-selected-car-v2';
+    const EST_LABELS = { battery: 'bateria', ac: 'recarga AC', dc: 'recarga DC', range: 'autonomia' };
 
     // Constantes de referência usadas nos cálculos
     const KWH_PER_LITER_GASOLINE = 8.9;    // energia de 1 litro de gasolina
@@ -895,81 +832,115 @@
       Number(value).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     const num = id => parseFloat(document.getElementById(id).value);
 
-    function buildCar(modelId, versionId) {
-      const model = carDatabase[modelId];
+    function buildCar(brandId, modelId, versionId) {
+      const brand = carDatabase[brandId];
+      const model = brand.models[modelId];
       const version = model.versions[versionId];
       if (version.custom) {
         const battery = num('customBattery') || 60;
         const range = num('customRange') || 350;
         return {
+          brandId,
           name: 'Veículo personalizado',
           battery,
           range,
           consumption: (battery / range) * 100,
           acMax: num('customAc') || 7,
-          dcMax: num('customDc') || 80
+          dcMax: num('customDc') || 80,
+          est: []
         };
       }
       return {
         ...version,
-        name: `BYD ${model.name} ${version.name}`,
+        brandId,
+        est: version.est || [],
+        name: `${brand.name} ${model.name} ${version.name}`,
         consumption: (version.battery / version.range) * 100
       };
     }
+
+    // "≈" antes de valores estimados
+    const approx = (car, field) => (car.est.includes(field) ? '≈ ' : '');
 
     function toggleCarSelector() {
       const form = document.getElementById('carSelectorForm');
       form.style.display = form.style.display === 'none' ? 'block' : 'none';
     }
 
-    function populateModels() {
-      const modelSelect = document.getElementById('carModel');
-      modelSelect.innerHTML = '';
-      Object.entries(carDatabase).forEach(([id, model]) => {
+    function fillSelect(select, entries, label) {
+      select.innerHTML = '';
+      entries.forEach(([id, item]) => {
         const option = document.createElement('option');
         option.value = id;
-        option.textContent = id === 'custom' ? model.name : `BYD ${model.name}`;
-        modelSelect.appendChild(option);
+        option.textContent = label(item);
+        select.appendChild(option);
       });
     }
 
+    function populateBrands() {
+      const entries = Object.entries(carDatabase).filter(([id]) => id !== 'custom');
+      entries.push(['custom', carDatabase.custom]);
+      fillSelect(document.getElementById('carBrand'), entries, brand => brand.name);
+    }
+
+    function updateModels(selectedModel, selectedVersion) {
+      const brandId = document.getElementById('carBrand').value;
+      const models = carDatabase[brandId].models;
+      const modelSelect = document.getElementById('carModel');
+      fillSelect(modelSelect, Object.entries(models), model => model.name);
+      if (selectedModel && models[selectedModel]) modelSelect.value = selectedModel;
+      updateVersions(selectedVersion);
+    }
+
     function updateVersions(selectedVersion) {
+      const brandId = document.getElementById('carBrand').value;
       const modelId = document.getElementById('carModel').value;
+      const versions = carDatabase[brandId].models[modelId].versions;
       const versionSelect = document.getElementById('carVersion');
-      versionSelect.innerHTML = '';
-      Object.entries(carDatabase[modelId].versions).forEach(([id, version]) => {
-        const option = document.createElement('option');
-        option.value = id;
-        option.textContent = version.custom ? version.name : `${version.name} – ${fmt(version.battery, 1)} kWh`;
-        versionSelect.appendChild(option);
-      });
-      if (selectedVersion && carDatabase[modelId].versions[selectedVersion]) {
-        versionSelect.value = selectedVersion;
-      }
-      document.getElementById('customInputs').style.display = modelId === 'custom' ? 'block' : 'none';
+      fillSelect(versionSelect, Object.entries(versions), version => version.custom
+        ? version.name
+        : `${version.name} – ${(version.est || []).includes('battery') ? '≈' : ''}${fmt(version.battery, 1)} kWh`);
+      if (selectedVersion && versions[selectedVersion]) versionSelect.value = selectedVersion;
+      document.getElementById('customInputs').style.display = brandId === 'custom' ? 'block' : 'none';
       updateCarSpecs();
     }
 
     function updateCarSpecs() {
+      const brandId = document.getElementById('carBrand').value;
       const modelId = document.getElementById('carModel').value;
       const versionId = document.getElementById('carVersion').value;
-      currentCar = buildCar(modelId, versionId);
+      currentCar = buildCar(brandId, modelId, versionId);
 
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ model: modelId, version: versionId }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ brand: brandId, model: modelId, version: versionId }));
       } catch (e) { /* armazenamento indisponível */ }
 
-      document.getElementById('selectedCarName').textContent = currentCar.name;
+      const car = currentCar;
+      document.getElementById('selectedCarName').textContent = car.name;
       document.getElementById('selectedCarSpecs').textContent =
-        `${fmt(currentCar.battery, 1)} kWh • ${fmt(currentCar.range)} km (PBEV) • ${fmt(currentCar.consumption, 1)} kWh/100 km`;
+        `${approx(car, 'battery')}${fmt(car.battery, 1)} kWh • ${approx(car, 'range')}${fmt(car.range)} km (PBEV) • ${fmt(car.consumption, 1)} kWh/100 km`;
       document.getElementById('selectedCarCharging').textContent =
-        `Recarga máxima: AC ${fmt(currentCar.acMax, 1)} kW • DC ${fmt(currentCar.dcMax)} kW` +
-        (currentCar.mjkm ? ` • Etiqueta Inmetro: ${fmt(currentCar.mjkm, 2)} MJ/km` : '');
+        `Recarga máxima: AC ${approx(car, 'ac')}${fmt(car.acMax, 1)} kW • DC ${approx(car, 'dc')}${fmt(car.dcMax)} kW` +
+        (car.mjkm ? ` • Etiqueta Inmetro: ${fmt(car.mjkm, 2)} MJ/km` : '');
+      const estNote = document.getElementById('selectedCarEstimate');
+      if (car.est.length) {
+        estNote.textContent = `≈ Valores estimados (${Object.keys(EST_LABELS).filter(f => car.est.includes(f)).map(f => EST_LABELS[f]).join(', ')}): não confirmados na ficha técnica brasileira. ` +
+          'Se souber o valor exato, use "Outro veículo (personalizado)".';
+        estNote.style.display = 'block';
+      } else {
+        estNote.style.display = 'none';
+      }
+
+      // Garantia da bateria: BYD Brasil informa 8 anos ou 200.000 km; nas demais marcas, 8 anos é o padrão de mercado
+      car.warranty = brandId === 'byd' ? { months: 96, km: 200000 } : { months: 96, km: null };
+      document.getElementById('warrantyLabel').textContent = car.warranty.km
+        ? 'Garantia da bateria (8 anos ou 200 mil km)'
+        : 'Garantia da bateria (8 anos, típico – confira o manual)';
 
       // Valores que dependem do veículo
-      document.getElementById('consumption').value = currentCar.consumption.toFixed(1);
-      document.getElementById('originalRange').value = Math.round(currentCar.range);
-      document.getElementById('currentRange').value = Math.round(currentCar.range * 0.95);
+      document.getElementById('consumption').value = car.consumption.toFixed(1);
+      document.getElementById('originalRange').value = Math.round(car.range);
+      document.getElementById('currentRange').value = Math.round(car.range * 0.95);
 
       // Limpa resultados de outro veículo
       document.querySelectorAll('.result').forEach(r => r.classList.remove('show'));
@@ -1472,11 +1443,10 @@
       document.getElementById('projectedHealth').textContent = fmt(projectedHealth);
       document.getElementById('cycleCount').textContent = fmt(Math.round(estimatedCycles));
 
-      // Garantia da bateria BYD Brasil: 8 anos ou 200.000 km (o que vier primeiro),
-      // considerando mínimo de 70% de saúde
+      // Garantia da bateria: prazo (e km, quando a marca informa), com mínimo de 70% de saúde
       const warrantyThreshold = 70;
-      const warrantyMonths = 96;
-      const warrantyKm = 200000;
+      const warrantyMonths = currentCar.warranty ? currentCar.warranty.months : 96;
+      const warrantyKm = currentCar.warranty && currentCar.warranty.km ? currentCar.warranty.km : Infinity;
       const warrantyStatus = document.getElementById('warrantyStatus');
       if (vehicleAge >= warrantyMonths || totalDistance >= warrantyKm) {
         warrantyStatus.textContent = 'Expirada';
@@ -1512,7 +1482,7 @@
         </div>
         <div class="result-item">
           <span class="result-label">Ciclos totais estimados</span>
-          <span class="result-value">${fmt(Math.round(estimatedCycles))} / ~3.000 (Blade LFP)</span>
+          <span class="result-value">${fmt(Math.round(estimatedCycles))}${currentCar.brandId === 'byd' ? ' / ~3.000 (Blade LFP)' : ''}</span>
         </div>
         <div class="result-item">
           <span class="result-label">Autonomia perdida</span>
@@ -1551,15 +1521,15 @@
       let saved = DEFAULT_SELECTION;
       try {
         const stored = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (stored && carDatabase[stored.model] && carDatabase[stored.model].versions[stored.version]) {
-          saved = stored;
-        }
+        const b = stored && carDatabase[stored.brand];
+        const m = b && b.models[stored.model];
+        if (m && m.versions[stored.version]) saved = stored;
       } catch (e) { /* usa o padrão */ }
 
       initCost();
-      populateModels();
-      document.getElementById('carModel').value = saved.model;
-      updateVersions(saved.version);
+      populateBrands();
+      document.getElementById('carBrand').value = saved.brand;
+      updateModels(saved.model, saved.version);
     })();
 
     if ('serviceWorker' in navigator) {

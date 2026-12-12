@@ -1,7 +1,7 @@
 {
-  "name": "EVCalcPlusBR – Calculadora para elétricos BYD",
+  "name": "EVCalcPlusBR – Calculadora para carros elétricos",
   "lang": "pt-BR",
-  "description": "Calculadora de recarga, custo, viagem e saúde da bateria para os elétricos BYD vendidos no Brasil",
+  "description": "Calculadora de recarga, custo, viagem e saúde da bateria para os carros elétricos vendidos no Brasil",
   "short_name": "EVCalcPlusBR",
   "start_url": "./index.html",
   "display": "standalone",
