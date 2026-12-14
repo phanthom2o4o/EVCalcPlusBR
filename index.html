@@ -437,7 +437,7 @@
         <div class="logo-icon">⚡</div>
         EVCalcPlusBR
       </h1>
-      <p class="subtitle">Calculadora de recarga, custo e viagem para os carros elétricos vendidos no Brasil</p>
+      <p class="subtitle">Calculadora de recarga, custo e viagem para os elétricos e híbridos plug-in vendidos no Brasil</p>
     </header>
 
     <div class="car-selector">
@@ -455,9 +455,18 @@
       </div>
 
       <div id="carSelectorForm" style="display: none;">
-        <div class="input-group">
-          <label for="carBrand">Marca</label>
-          <select id="carBrand" onchange="updateModels()"></select>
+        <div class="input-row">
+          <div class="input-group">
+            <label for="carType">Tipo</label>
+            <select id="carType" onchange="populateBrands(); updateModels()">
+              <option value="bev">100% elétrico</option>
+              <option value="phev">Híbrido plug-in</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="carBrand">Marca</label>
+            <select id="carBrand" onchange="updateModels()"></select>
+          </div>
         </div>
         <div class="input-row">
           <div class="input-group">
@@ -494,7 +503,8 @@
         </div>
 
         <p class="spec-note">
-          Todos os carros 100% elétricos da Tabela PBEV 2026 do Inmetro (atualização de 09/12/2026). Autonomia e consumo são os oficiais do Inmetro;
+          Todos os carros 100% elétricos e híbridos plug-in da Tabela PBEV 2026 do Inmetro (atualização de 09/12/2026). Autonomia e consumo são os oficiais do Inmetro
+          (nos híbridos plug-in, a autonomia é a do modo elétrico e o km/l é o do modo híbrido, com a bateria descarregada);
           bateria e potências de recarga vêm das fichas técnicas e, quando não confirmadas, aparecem marcadas com ≈ (estimadas).
           Na prática, os valores variam com o estilo de condução, a velocidade, o ar-condicionado e a temperatura.
         </p>
@@ -810,9 +820,10 @@
       models: { custom: { name: 'Valores personalizados', versions: { custom: { name: 'Personalizado', custom: true } } } }
     };
 
-    const DEFAULT_SELECTION = { brand: 'byd', model: 'dolphin', version: 'gs' };
-    const STORAGE_KEY = 'evcalc-selected-car-v2';
-    const EST_LABELS = { battery: 'bateria', ac: 'recarga AC', dc: 'recarga DC', range: 'autonomia' };
+    const DEFAULT_SELECTION = { type: 'bev', brand: 'byd', model: 'dolphin', version: 'gs' };
+    const STORAGE_KEY = 'evcalc-selected-car-v3';
+    const EST_LABELS = { battery: 'bateria', range: 'autonomia', consumption: 'consumo elétrico', ac: 'recarga AC', dc: 'recarga DC' };
+    const modelType = model => model.type || 'bev';
 
     // Constantes de referência usadas nos cálculos
     const KWH_PER_LITER_GASOLINE = 8.9;    // energia de 1 litro de gasolina
@@ -850,11 +861,25 @@
           est: []
         };
       }
+      const name = `${brand.name} ${model.name} ${version.name}`;
+      if (modelType(model) === 'phev') {
+        // Híbrido plug-in: "battery" passa a ser a energia útil que corresponde à autonomia elétrica PBEV;
+        // a capacidade nominal fica em batteryNominal (só para exibição)
+        return {
+          ...version,
+          brandId,
+          name,
+          phev: true,
+          est: version.est || [],
+          batteryNominal: version.battery,
+          battery: Math.min(version.battery, version.range * version.consumption / 100)
+        };
+      }
       return {
         ...version,
         brandId,
         est: version.est || [],
-        name: `${brand.name} ${model.name} ${version.name}`,
+        name,
         consumption: (version.battery / version.range) * 100
       };
     }
@@ -878,16 +903,20 @@
     }
 
     function populateBrands() {
-      const entries = Object.entries(carDatabase).filter(([id]) => id !== 'custom');
+      const type = document.getElementById('carType').value;
+      const entries = Object.entries(carDatabase).filter(([id, brand]) =>
+        id !== 'custom' && Object.values(brand.models).some(model => modelType(model) === type));
       entries.push(['custom', carDatabase.custom]);
       fillSelect(document.getElementById('carBrand'), entries, brand => brand.name);
     }
 
     function updateModels(selectedModel, selectedVersion) {
       const brandId = document.getElementById('carBrand').value;
+      const type = document.getElementById('carType').value;
       const models = carDatabase[brandId].models;
       const modelSelect = document.getElementById('carModel');
-      fillSelect(modelSelect, Object.entries(models), model => model.name);
+      fillSelect(modelSelect, Object.entries(models).filter(([, model]) => brandId === 'custom' || modelType(model) === type),
+        model => model.name);
       if (selectedModel && models[selectedModel]) modelSelect.value = selectedModel;
       updateVersions(selectedVersion);
     }
@@ -912,16 +941,28 @@
       currentCar = buildCar(brandId, modelId, versionId);
 
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ brand: brandId, model: modelId, version: versionId }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          type: document.getElementById('carType').value, brand: brandId, model: modelId, version: versionId
+        }));
       } catch (e) { /* armazenamento indisponível */ }
 
       const car = currentCar;
       document.getElementById('selectedCarName').textContent = car.name;
-      document.getElementById('selectedCarSpecs').textContent =
-        `${approx(car, 'battery')}${fmt(car.battery, 1)} kWh • ${approx(car, 'range')}${fmt(car.range)} km (PBEV) • ${fmt(car.consumption, 1)} kWh/100 km`;
-      document.getElementById('selectedCarCharging').textContent =
-        `Recarga máxima: AC ${approx(car, 'ac')}${fmt(car.acMax, 1)} kW • DC ${approx(car, 'dc')}${fmt(car.dcMax)} kW` +
-        (car.mjkm ? ` • Etiqueta Inmetro: ${fmt(car.mjkm, 2)} MJ/km` : '');
+      const dcText = car.dcMax > 0 ? `DC ${approx(car, 'dc')}${fmt(car.dcMax)} kW` : `${approx(car, 'dc')}sem recarga DC`;
+      if (car.phev) {
+        document.getElementById('selectedCarSpecs').textContent =
+          `Híbrido plug-in • bateria ${approx(car, 'battery')}${fmt(car.batteryNominal, 1)} kWh • ` +
+          `${approx(car, 'range')}${fmt(car.range)} km no modo elétrico (PBEV) • ${approx(car, 'consumption')}${fmt(car.consumption, 1)} kWh/100 km`;
+        document.getElementById('selectedCarCharging').textContent =
+          `Recarga máxima: AC ${approx(car, 'ac')}${fmt(car.acMax, 1)} kW • ${dcText} • ` +
+          `Modo híbrido (Inmetro): ${fmt(car.kmlGas, 1)} km/l gasolina` + (car.kmlEth ? ` / ${fmt(car.kmlEth, 1)} km/l etanol` : '');
+      } else {
+        document.getElementById('selectedCarSpecs').textContent =
+          `${approx(car, 'battery')}${fmt(car.battery, 1)} kWh • ${approx(car, 'range')}${fmt(car.range)} km (PBEV) • ${fmt(car.consumption, 1)} kWh/100 km`;
+        document.getElementById('selectedCarCharging').textContent =
+          `Recarga máxima: AC ${approx(car, 'ac')}${fmt(car.acMax, 1)} kW • ${dcText}` +
+          (car.mjkm ? ` • Etiqueta Inmetro: ${fmt(car.mjkm, 2)} MJ/km` : '');
+      }
       const estNote = document.getElementById('selectedCarEstimate');
       if (car.est.length) {
         estNote.textContent = `≈ Valores estimados (${Object.keys(EST_LABELS).filter(f => car.est.includes(f)).map(f => EST_LABELS[f]).join(', ')}): não confirmados na ficha técnica brasileira. ` +
@@ -991,6 +1032,12 @@
 
       // A potência real é limitada pelo que o carro aceita
       const carLimit = charger.type === 'dc' ? currentCar.dcMax : currentCar.acMax;
+      if (!(carLimit > 0)) {
+        result.innerHTML = `<div class="result-item"><span class="result-label">⚠️ O ${currentCar.name} não aceita recarga rápida DC. Escolha um carregador AC (até ${fmt(currentCar.acMax, 1)} kW).</span></div>`;
+        result.classList.add('show');
+        document.getElementById('chargingAnimation').classList.remove('show');
+        return;
+      }
       const effectivePower = Math.min(charger.power, carLimit);
       const loss = charger.type === 'dc' ? DC_CHARGING_LOSS : AC_CHARGING_LOSS;
 
@@ -1294,7 +1341,11 @@
       const totalCost = energyNeeded * gridFactor * price;
       const fullChargeCost = cap * gridFactor * price;
       const costPer100km = consumption * gridFactor * price;
-      const gasPer100km = gasPrice > 0 ? (100 / GASOLINE_CAR_KM_PER_L) * gasPrice : null;
+      const refKmL = currentCar.phev ? currentCar.kmlGas : GASOLINE_CAR_KM_PER_L;
+      const refLabel = currentCar.phev
+        ? `Este carro no modo híbrido a gasolina (${fmt(refKmL, 1)} km/l) a cada 100 km`
+        : `Carro a gasolina (${GASOLINE_CAR_KM_PER_L} km/l) a cada 100 km`;
+      const gasPer100km = gasPrice > 0 ? (100 / refKmL) * gasPrice : null;
 
       result.innerHTML = `
         <div class="result-item">
@@ -1319,11 +1370,11 @@
         </div>
         ${gasPer100km ? `
         <div class="result-item">
-          <span class="result-label">Carro a gasolina (${GASOLINE_CAR_KM_PER_L} km/l) a cada 100 km</span>
+          <span class="result-label">${refLabel}</span>
           <span class="result-value">${brl(gasPer100km)}</span>
         </div>
         <div class="result-item">
-          <span class="result-label">${gasPer100km >= costPer100km ? 'Economia' : 'Gasto a mais'} em 15.000 km/ano vs. gasolina</span>
+          <span class="result-label">${gasPer100km >= costPer100km ? 'Economia' : 'Gasto a mais'} em 15.000 km/ano ${currentCar.phev ? 'rodando no elétrico ' : ''}vs. gasolina</span>
           <span class="result-value" style="color: ${gasPer100km >= costPer100km ? '#4caf50' : '#ff9800'};">${brl(Math.abs(gasPer100km - costPer100km) * 150)}</span>
         </div>` : ''}
         <div class="result-note">
@@ -1350,6 +1401,43 @@
       const consumption = num('consumption') || currentCar.consumption;
       const battery = currentCar.battery;
       const kmPerPercent = battery / consumption;  // km rodados com 1% de bateria
+
+      if (currentCar.phev) {
+        // Híbrido plug-in: roda no elétrico até a bateria mínima e segue no modo híbrido
+        const electricKm = Math.min(distance, Math.max(0, startBattery - minBattery) * kmPerPercent);
+        const hybridKm = distance - electricKm;
+        const liters = hybridKm / currentCar.kmlGas;
+        const gasPrice = num('gasPrice');
+        const arrival = startBattery - electricKm / kmPerPercent;
+        result.innerHTML = `
+          <div class="result-item">
+            <span class="result-label">Trecho no modo elétrico</span>
+            <span class="result-value highlight">${fmt(electricKm)} km</span>
+          </div>
+          <div class="result-item">
+            <span class="result-label">Energia da bateria</span>
+            <span class="result-value">${fmt(electricKm / 100 * consumption, 1)} kWh</span>
+          </div>
+          <div class="result-item">
+            <span class="result-label">Trecho no modo híbrido (gasolina)</span>
+            <span class="result-value">${fmt(hybridKm)} km</span>
+          </div>
+          <div class="result-item">
+            <span class="result-label">Gasolina estimada</span>
+            <span class="result-value">${fmt(liters, 1)} l${gasPrice > 0 ? ` (${brl(liters * gasPrice)})` : ''}</span>
+          </div>
+          <div class="result-item">
+            <span class="result-label">Bateria na chegada</span>
+            <span class="result-value">${fmt(arrival, 1)}%</span>
+          </div>
+          <div class="result-note">
+            Usa ${fmt(consumption, 1)} kWh/100 km no modo elétrico e ${fmt(currentCar.kmlGas, 1)} km/l no modo híbrido (Inmetro).
+            O preço da gasolina vem da aba Custo. Um híbrido plug-in não precisa parar para recarregar na viagem.
+          </div>
+        `;
+        result.classList.add('show');
+        return;
+      }
 
       const energyNeeded = (distance / 100) * consumption;
       const batteryPercentNeeded = (energyNeeded / battery) * 100;
@@ -1523,10 +1611,11 @@
         const stored = JSON.parse(localStorage.getItem(STORAGE_KEY));
         const b = stored && carDatabase[stored.brand];
         const m = b && b.models[stored.model];
-        if (m && m.versions[stored.version]) saved = stored;
+        if (m && m.versions[stored.version] && (stored.brand === 'custom' || modelType(m) === stored.type)) saved = stored;
       } catch (e) { /* usa o padrão */ }
 
       initCost();
+      document.getElementById('carType').value = saved.type || 'bev';
       populateBrands();
       document.getElementById('carBrand').value = saved.brand;
       updateModels(saved.model, saved.version);

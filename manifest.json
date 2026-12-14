@@ -1,7 +1,7 @@
 {
-  "name": "EVCalcPlusBR – Calculadora para carros elétricos",
+  "name": "EVCalcPlusBR – Calculadora para elétricos e híbridos plug-in",
   "lang": "pt-BR",
-  "description": "Calculadora de recarga, custo, viagem e saúde da bateria para os carros elétricos vendidos no Brasil",
+  "description": "Calculadora de recarga, custo, viagem e saúde da bateria para os elétricos e híbridos plug-in vendidos no Brasil",
   "short_name": "EVCalcPlusBR",
   "start_url": "./index.html",
   "display": "standalone",
