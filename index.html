@@ -1087,12 +1087,18 @@
         </div>
         <div class="result-item">
           <span class="result-label">Autonomia adicionada</span>
-          <span class="result-value">${fmt((energyNeeded / currentCar.consumption) * 100)} km</span>
+          <span class="result-value">${fmt((energyNeeded / efficiencyConsumption()) * 100)} km</span>
         </div>
         ${limited ? `<div class="result-note">O ${currentCar.name} aceita no máximo ${fmt(carLimit, 1)} kW em ${charger.type.toUpperCase()}, então o carregador de ${fmt(charger.power, 1)} kW não é aproveitado por inteiro.</div>` : ''}
         ${charger.type === 'dc' && tgt > DC_TAPER_START ? `<div class="result-note">Acima de ${DC_TAPER_START}% a recarga DC fica bem mais lenta. Em viagens, costuma valer mais parar em ${DC_TAPER_START}%.</div>` : ''}
       `;
       result.classList.add('show');
+    }
+
+    // Consumo informado na aba Eficiência (ou o de fábrica, se o campo estiver vazio/inválido)
+    function efficiencyConsumption() {
+      const value = num('consumption');
+      return value > 0 ? value : currentCar.consumption;
     }
 
     function convertEfficiency() {
@@ -1109,6 +1115,9 @@
       document.getElementById('mjPerKmValue').textContent = fmt(mjPerKm, 2);
       document.getElementById('kmlEquivValue').textContent = fmt(kmPerLiterEquiv, 1);
       updateRangeEstimate();
+      // Mantém os resultados já calculados de custo e recarga coerentes com o novo consumo
+      if (document.getElementById('costResult').classList.contains('show')) calculateCost();
+      if (document.getElementById('chargingResult').classList.contains('show')) calculateTime();
     }
 
     function showDetailedEfficiency() {
@@ -1149,7 +1158,7 @@
     }
 
     function updateRangeEstimate() {
-      const consumption = num('consumption') || currentCar.consumption;
+      const consumption = efficiencyConsumption();
       const range = (currentCar.battery / consumption) * 100;
       document.getElementById('rangeEstimate').textContent = fmt(range);
     }
@@ -1325,7 +1334,7 @@
       const tgt = num('target');
       const { type, price, solar, label } = getCostPerKwh();
       const gasPrice = num('gasPrice');
-      const consumption = num('consumption') || currentCar.consumption;
+      const consumption = efficiencyConsumption();
       const result = document.getElementById('costResult');
 
       if ([cur, tgt, price].some(isNaN) || price < 0 || tgt <= cur) {
@@ -1357,11 +1366,15 @@
           <span class="result-value highlight">${brl(totalCost)}</span>
         </div>
         <div class="result-item">
+          <span class="result-label">Autonomia desta recarga</span>
+          <span class="result-value">${fmt(energyNeeded / consumption * 100)} km</span>
+        </div>
+        <div class="result-item">
           <span class="result-label">Recarga completa (0–100%)</span>
           <span class="result-value">${brl(fullChargeCost)}</span>
         </div>
         <div class="result-item">
-          <span class="result-label">Custo a cada 100 km</span>
+          <span class="result-label">Custo a cada 100 km (${fmt(consumption, 1)} kWh/100 km, aba Eficiência)</span>
           <span class="result-value">${brl(costPer100km)}</span>
         </div>
         <div class="result-item">
@@ -1398,7 +1411,7 @@
         return;
       }
 
-      const consumption = num('consumption') || currentCar.consumption;
+      const consumption = efficiencyConsumption();
       const battery = currentCar.battery;
       const kmPerPercent = battery / consumption;  // km rodados com 1% de bateria
 
